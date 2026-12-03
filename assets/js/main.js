@@ -1,0 +1,371 @@
+/**
+ * Shoonyansh Engineering & Technology — Progressive Enhancement Interactions
+ * - Accessible mobile navigation drawer
+ * - Keyboard dropdown toggles & Escape dismissal
+ * - Contact RFQ pre-fill & validation
+ * - SEO-safe IntersectionObserver scroll reveal (never hides above-the-fold LCP)
+ * - Interactive dot-connected journey slider (buttons, keyboard, swipe, auto-advance)
+ */
+(function () {
+  "use strict";
+
+  var prefersReducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Mobile Drawer Toggle */
+  var menuToggle = document.getElementById("mobile-menu-toggle");
+  var mobileDrawer = document.getElementById("mobile-nav-drawer");
+
+  if (menuToggle && mobileDrawer) {
+    menuToggle.addEventListener("click", function () {
+      var willOpen = mobileDrawer.hasAttribute("hidden");
+      if (willOpen) {
+        mobileDrawer.removeAttribute("hidden");
+        menuToggle.setAttribute("aria-expanded", "true");
+        menuToggle.setAttribute("aria-label", "Close navigation menu");
+      } else {
+        mobileDrawer.setAttribute("hidden", "");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !mobileDrawer.hasAttribute("hidden")) {
+        mobileDrawer.setAttribute("hidden", "");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+        menuToggle.focus();
+      }
+    });
+  }
+
+  /* Desktop Dropdown Keyboard Support */
+  var dropdownItems = document.querySelectorAll("[data-dropdown]");
+  dropdownItems.forEach(function (item) {
+    var trigger = item.querySelector("button[aria-expanded]");
+    if (!trigger) return;
+
+    trigger.addEventListener("click", function () {
+      var isOpen = item.classList.contains("is-open");
+      dropdownItems.forEach(function (other) {
+        other.classList.remove("is-open");
+        var otherBtn = other.querySelector("button[aria-expanded]");
+        if (otherBtn) otherBtn.setAttribute("aria-expanded", "false");
+      });
+      if (!isOpen) {
+        item.classList.add("is-open");
+        trigger.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  document.addEventListener("click", function (event) {
+    dropdownItems.forEach(function (item) {
+      if (!item.contains(event.target)) {
+        item.classList.remove("is-open");
+        var btn = item.querySelector("button[aria-expanded]");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      }
+    });
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      dropdownItems.forEach(function (item) {
+        item.classList.remove("is-open");
+        var btn = item.querySelector("button[aria-expanded]");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      });
+    }
+  });
+
+  /* Contact RFQ Form Pre-fill & Validation */
+  var contactForm = document.getElementById("project-inquiry-form");
+  var formStatus = document.getElementById("form-status-message");
+  var serviceSelect = document.getElementById("service-scope");
+
+  if (serviceSelect && window.URLSearchParams) {
+    var params = new URLSearchParams(window.location.search);
+    var preselected = params.get("service");
+    var companyMap = {
+      "pride-automation": "electrical-solutions",
+      "sapionet": "iot-solutions",
+      "suffix-digital": "web-mobile-apps"
+    };
+    var mapped = preselected || companyMap[params.get("company") || ""];
+    if (mapped) {
+      serviceSelect.value = mapped;
+    }
+  }
+
+  if (contactForm && formStatus) {
+    contactForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      var requiredFields = contactForm.querySelectorAll("[required]");
+      var firstInvalid = null;
+
+      requiredFields.forEach(function (field) {
+        var valid = field.value.trim().length > 0 && field.checkValidity();
+        field.setAttribute("aria-invalid", valid ? "false" : "true");
+        if (!valid && !firstInvalid) {
+          firstInvalid = field;
+        }
+      });
+
+      if (firstInvalid) {
+        formStatus.hidden = false;
+        formStatus.className = "form-status form-status--error";
+        formStatus.textContent = "Please complete all required fields with a valid business email before submitting.";
+        firstInvalid.focus();
+        return;
+      }
+
+      var nameValue = (contactForm.querySelector("#full-name") || {}).value || "there";
+      var serviceValue = (contactForm.querySelector("#service-scope") || {}).value || "engineering";
+
+      formStatus.hidden = false;
+      formStatus.className = "form-status form-status--success";
+      formStatus.textContent =
+        "Thank you, " +
+        nameValue.trim() +
+        ". Your " +
+        serviceValue +
+        " inquiry has been validated. Connect this form endpoint or email engineering@shoonyansh.com directly for immediate scoping.";
+      contactForm.reset();
+    });
+  }
+
+  /* SEO-Safe Progressive Scroll Reveal (only elements below initial fold) */
+  if ("IntersectionObserver" in window && !prefersReducedMotion) {
+    var revealTargets = document.querySelectorAll(
+      ".cap-carousel, .group-card, .journal-card, .mv-card, .value-card, .card-interactive, .check-item, .boxed-grid__item, .phase-row, .job-node, .about-collage"
+    );
+
+    var revealObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
+    );
+
+    revealTargets.forEach(function (el, index) {
+      var rect = el.getBoundingClientRect();
+      if (rect.top > window.innerHeight * 0.94) {
+        el.classList.add("reveal-on-scroll");
+        el.style.setProperty("--reveal-delay", (index % 3) * 70 + "ms");
+        revealObserver.observe(el);
+      }
+    });
+  }
+
+  /* 3D Capability Flip Card Controls + Single-Row Horizontal Sliding Carousel */
+  var flipCards = document.querySelectorAll("[data-flip-card]");
+  var capCarousel = document.querySelector("[data-cap-carousel]");
+
+  function setFlipState(card, shouldFlip) {
+    card.classList.toggle("is-flipped", shouldFlip);
+    var hintBtn = card.querySelector("[data-flip-trigger]");
+    if (hintBtn) {
+      hintBtn.setAttribute("aria-expanded", shouldFlip ? "true" : "false");
+    }
+  }
+
+  function closeAllFlipped() {
+    flipCards.forEach(function (card) {
+      setFlipState(card, false);
+    });
+  }
+
+  if (flipCards.length > 0) {
+    flipCards.forEach(function (card) {
+      var frontFace = card.querySelector(".cap-flip__face--front");
+      var backFace = card.querySelector(".cap-flip__face--back");
+      var hintBtn = card.querySelector("[data-flip-trigger]");
+      var closeBtn = card.querySelector("[data-flip-close]");
+
+      if (frontFace) {
+        frontFace.addEventListener("click", function (event) {
+          if (event.target.closest("a")) return;
+          flipCards.forEach(function (other) {
+            if (other !== card) setFlipState(other, false);
+          });
+          setFlipState(card, !card.classList.contains("is-flipped"));
+        });
+      }
+
+      if (closeBtn) {
+        closeBtn.addEventListener("click", function (event) {
+          event.stopPropagation();
+          setFlipState(card, false);
+          if (hintBtn) hintBtn.focus();
+        });
+      }
+
+      if (backFace) {
+        backFace.addEventListener("focusin", function () {
+          setFlipState(card, true);
+        });
+      }
+    });
+
+    document.addEventListener("click", function (event) {
+      flipCards.forEach(function (card) {
+        if (!card.contains(event.target) && card.classList.contains("is-flipped")) {
+          setFlipState(card, false);
+        }
+      });
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        closeAllFlipped();
+      }
+    });
+  }
+
+  if (capCarousel) {
+    var viewport = capCarousel.querySelector("[data-cap-viewport]");
+    var track = capCarousel.querySelector("[data-cap-track]");
+    var slides = Array.prototype.slice.call(capCarousel.querySelectorAll(".cap-flip"));
+    var dotsContainer = capCarousel.querySelector("[data-cap-dots]");
+    var prevBtn = capCarousel.querySelector("[data-cap-prev]");
+    var nextBtn = capCarousel.querySelector("[data-cap-next]");
+
+    if (viewport && track && slides.length > 0) {
+      var currentIndex = 0;
+      var autoTimer = null;
+      var isHovering = false;
+      var touchStartX = null;
+      var lastMaxIndex = -1;
+
+      function getVisibleCount() {
+        var cardW = slides[0].offsetWidth;
+        if (!cardW) return 1;
+        return Math.max(1, Math.min(slides.length, Math.round(viewport.clientWidth / cardW)));
+      }
+
+      function getMaxIndex() {
+        return Math.max(0, slides.length - getVisibleCount());
+      }
+
+      function renderDots(maxIndex) {
+        if (!dotsContainer || lastMaxIndex === maxIndex) return;
+        lastMaxIndex = maxIndex;
+        dotsContainer.innerHTML = "";
+        for (var i = 0; i <= maxIndex; i += 1) {
+          (function (idx) {
+            var dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = "cap-dot";
+            dot.setAttribute("aria-label", "View capabilities starting at card " + (idx + 1));
+            dot.addEventListener("click", function () {
+              goToSlide(idx, true);
+              startAuto();
+            });
+            dotsContainer.appendChild(dot);
+          })(i);
+        }
+      }
+
+      function syncUI() {
+        var visible = getVisibleCount();
+        var maxIndex = Math.max(0, slides.length - visible);
+        currentIndex = Math.min(currentIndex, maxIndex);
+        renderDots(maxIndex);
+
+        var offset = slides[currentIndex].offsetLeft - slides[0].offsetLeft;
+        track.style.transform = "translateX(-" + offset + "px)";
+
+        if (dotsContainer) {
+          var dots = dotsContainer.querySelectorAll(".cap-dot");
+          dots.forEach(function (dot, idx) {
+            var active = idx === currentIndex;
+            dot.classList.toggle("is-active", active);
+            dot.setAttribute("aria-current", active ? "true" : "false");
+          });
+        }
+      }
+
+      function goToSlide(index, resetFlipped) {
+        var maxIndex = getMaxIndex();
+        var span = maxIndex + 1;
+        currentIndex = ((index % span) + span) % span;
+        if (resetFlipped) closeAllFlipped();
+        syncUI();
+      }
+
+      function canAutoAdvance() {
+        return (
+          !prefersReducedMotion &&
+          !isHovering &&
+          !track.contains(document.activeElement) &&
+          !capCarousel.querySelector(".cap-flip.is-flipped")
+        );
+      }
+
+      function startAuto() {
+        if (autoTimer) clearInterval(autoTimer);
+        if (prefersReducedMotion) return;
+        autoTimer = setInterval(function () {
+          if (canAutoAdvance()) {
+            goToSlide(currentIndex + 1, false);
+          }
+        }, 4200);
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener("click", function () {
+          goToSlide(currentIndex - 1, true);
+          startAuto();
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener("click", function () {
+          goToSlide(currentIndex + 1, true);
+          startAuto();
+        });
+      }
+
+      capCarousel.addEventListener("mouseenter", function () {
+        isHovering = true;
+      });
+      capCarousel.addEventListener("mouseleave", function () {
+        isHovering = false;
+      });
+
+      viewport.addEventListener(
+        "touchstart",
+        function (event) {
+          touchStartX = event.changedTouches[0].clientX;
+        },
+        { passive: true }
+      );
+
+      viewport.addEventListener(
+        "touchend",
+        function (event) {
+          if (touchStartX === null) return;
+          var dx = event.changedTouches[0].clientX - touchStartX;
+          touchStartX = null;
+          if (Math.abs(dx) > 40) {
+            goToSlide(dx < 0 ? currentIndex + 1 : currentIndex - 1, true);
+            startAuto();
+          }
+        },
+        { passive: true }
+      );
+
+      window.addEventListener("resize", syncUI);
+      syncUI();
+      startAuto();
+    }
+  }
+})();

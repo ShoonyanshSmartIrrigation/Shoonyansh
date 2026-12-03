@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Disallow utility scripts from indexing if exposed
+Disallow: /scripts/
+
+Sitemap: https://www.shoonyansh.com/sitemap.xml
+

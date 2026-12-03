@@ -1,0 +1,89 @@
+/* ==========================================================================
+   Shoonyansh Engineering & Technology — Design Tokens
+   Palette calibrated directly to the official Shoonyansh brand mark:
+   - Cobalt Blue:    #3441FE
+   - Signal Orange:  #FC4F07
+   - Slate Charcoal: #424956
+   ========================================================================== */
+
+:root {
+  /* Brand & Accent Palette */
+  --color-cobalt: #3441fe;
+  --color-cobalt-hover: #222fd6;
+  --color-cobalt-light: #7c87ff;
+  --color-signal-orange: #fc4f07;
+  --color-orange-text: #c23900;
+  --color-slate-bar: #424956;
+  --color-primary-tint: #eef0ff;
+  --color-orange-tint: #fff2ec;
+
+  /* Compatibility Aliases */
+  --color-sky-blue: var(--color-cobalt);
+  --color-deep-sky: var(--color-cobalt);
+  --color-dark-sky: var(--color-cobalt-hover);
+  --color-bright-sky: var(--color-cobalt-light);
+
+  /* Neutral Palette */
+  --color-carbon-black: #141720;
+  --color-charcoal: #272c36;
+  --color-cool-slate: #f5f7fc;
+  --color-slate-grey: #525967;
+  --color-border-grey: #dce1ee;
+  --color-white: #ffffff;
+  --color-error: #ba1a1a;
+  --color-success: #0f6b3a;
+
+  /* Semantic Light Surface Tokens */
+  --surface-primary: #ffffff;
+  --surface-alt: #f5f7fc;
+  --on-surface: #141720;
+  --on-surface-secondary: #272c36;
+  --on-surface-muted: #525967;
+  --outline-light: #dce1ee;
+  --primary: #3441fe;
+  --on-primary: #ffffff;
+  --primary-hover: #222fd6;
+
+  /* Semantic Dark Surface Tokens */
+  --dark-surface: #141720;
+  --dark-surface-alt: #1d212e;
+  --dark-on-surface: #ffffff;
+  --dark-on-surface-alt: #e4e7f0;
+  --dark-muted: #b0b6c6;
+  --dark-outline: #2e3445;
+  --dark-primary: #7c87ff;
+  --dark-on-primary: #ffffff;
+
+  /* Typography Families */
+  --font-display: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Source Sans 3", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Layout & Spacing Scale */
+  --container-max: 1280px;
+  --header-height: 80px;
+  --gutter-xs: 4px;
+  --gutter-sm: 8px;
+  --gutter-md: 16px;
+  --gutter-lg: 24px;
+  --gutter-xl: 32px;
+  --section-sm: 48px;
+  --section-md: 64px;
+  --section-lg: 96px;
+  --page-margin: 32px;
+
+  /* Border Radii */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-default: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+
+  /* Motion & Elevation */
+  --duration-state: 150ms;
+  --duration-surface: 250ms;
+  --duration-zoom: 400ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --shadow-menu: 0 14px 32px -12px rgba(20, 23, 32, 0.14), 0 4px 10px -4px rgba(20, 23, 32, 0.06);
+}

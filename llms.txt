@@ -1,0 +1,27 @@
+# Shoonyansh Engineering & Technology
+
+> Industrial engineering and technology organization delivering embedded systems, custom electronics, electrical control panels, industrial automation, IoT solutions, and enterprise software.
+
+## Core Pages
+- [Home](https://www.shoonyansh.com/): Multidisciplinary engineering overview and core capabilities.
+- [About Us](https://www.shoonyansh.com/about/): Company story, vision, mission, operating principles, engineering practices, and group companies.
+- [Services](https://www.shoonyansh.com/services/): Full directory of engineering and technology services.
+- [Portfolio](https://www.shoonyansh.com/portfolio/): Industrial engineering case studies across embedded hardware, automation, and telemetry software.
+- [Careers](https://www.shoonyansh.com/careers/): Open tracks in firmware, PCB design, PLC/SCADA, and IIoT cloud engineering.
+- [Blogs](https://www.shoonyansh.com/blog/): Technical articles on protocols, brownfield automation, and EMC PCB layout.
+- [Contact Us](https://www.shoonyansh.com/contact/): Project scoping desk and engineering contact channels.
+
+## Specialized Service Pages
+- [Embedded Systems](https://www.shoonyansh.com/services/embedded-systems/)
+- [Electronics Solutions](https://www.shoonyansh.com/services/electronics-solutions/)
+- [Electrical Solutions](https://www.shoonyansh.com/services/electrical-solutions/)
+- [Industrial Automation](https://www.shoonyansh.com/services/industrial-automation/)
+- [IoT Solutions](https://www.shoonyansh.com/services/iot-solutions/)
+- [Web & Mobile Apps](https://www.shoonyansh.com/services/web-mobile-apps/)
+- [Technology Consulting](https://www.shoonyansh.com/services/technology-consulting/)
+
+## Group Companies
+- **Pride Automation**: Industrial control panels, electrical switchgear, PLC programming, and factory automation.
+- **Sapionet**: Connected IoT platforms, cloud telemetry infrastructure, and enterprise software.
+- **Suffix Digital**: Digital transformation, custom web/mobile applications, and enterprise technology consulting.
+

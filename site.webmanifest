@@ -1,0 +1,17 @@
+{
+  "name": "Shoonyansh Engineering & Technology",
+  "short_name": "Shoonyansh",
+  "description": "Industrial automation, embedded systems, electronics engineering, IoT, and enterprise software solutions.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#3441FE",
+  "icons": [
+    {
+      "src": "assets/icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

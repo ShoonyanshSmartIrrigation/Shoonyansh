@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <rect width="32" height="32" rx="6" fill="#FFFFFF"/>
+  <!-- Outer Signal Orange Loops -->
+  <path d="M12.5 9.5H9.5C6.75 9.5 4.75 11.75 4.75 15C4.75 18.25 6.75 20.5 9.5 20.5H12.5" stroke="#FC4F07" stroke-width="2.6" stroke-linecap="butt"/>
+  <path d="M19.5 9.5H22.5C25.25 9.5 27.25 11.75 27.25 15C27.25 18.25 25.25 20.5 22.5 20.5H19.5" stroke="#FC4F07" stroke-width="2.6" stroke-linecap="butt"/>
+  <!-- Interlocking Cobalt Infinity Center Bridge -->
+  <path d="M12.5 9.5C15.5 9.5 16.5 20.5 19.5 20.5" stroke="#3441FE" stroke-width="2.6" stroke-linecap="butt"/>
+  <path d="M12.5 20.5C15.5 20.5 16.5 9.5 19.5 9.5" stroke="#3441FE" stroke-width="2.6" stroke-linecap="butt"/>
+  <!-- Brand Slate Charcoal Underline -->
+  <rect x="4" y="24" width="24" height="2.4" fill="#424956"/>
+</svg>
