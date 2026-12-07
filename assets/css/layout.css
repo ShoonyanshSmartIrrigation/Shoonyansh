@@ -682,20 +682,6 @@ a.footer-contact__value:hover {
   border-color: var(--color-signal-orange);
 }
 
-.footer-map-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  margin-top: 10px;
-  font-family: var(--font-display);
-  font-size: 13px;
-  line-height: 18px;
-  font-weight: 600;
-  color: var(--color-signal-orange);
-  transition: color var(--duration-state) var(--ease-standard);
-}
-
-.footer-map-link:hover,
 .footer-top-link:hover {
   color: #ff8a54;
 }

@@ -2316,6 +2316,26 @@ textarea.form-control {
   aspect-ratio: 4 / 3;
   object-fit: cover;
   display: block;
+  transition: transform var(--duration-zoom) var(--ease-standard);
+}
+
+.about-collage--hq {
+  padding-bottom: 14%;
+}
+
+.about-collage--hq .about-collage__primary {
+  width: 84%;
+  margin-left: auto;
+}
+
+.about-collage--hq .about-collage__secondary {
+  left: 0;
+  right: auto;
+  width: 48%;
+}
+
+.about-collage:hover .about-collage__primary img {
+  transform: scale(1.02);
 }
 
 /* ==========================================================================
