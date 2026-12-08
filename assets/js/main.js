@@ -42,9 +42,24 @@
 
   /* Desktop Dropdown Keyboard Support */
   var dropdownItems = document.querySelectorAll("[data-dropdown]");
+  function alignMegaCaret(item) {
+    var megaCard = item.querySelector(".mega-card");
+    var trigger = item.querySelector("button[aria-expanded]");
+    if (!megaCard || !trigger) return;
+    var triggerRect = trigger.getBoundingClientRect();
+    var cardRect = megaCard.getBoundingClientRect();
+    if (!cardRect.width) return;
+    var offset = triggerRect.left + triggerRect.width / 2 - cardRect.left;
+    megaCard.style.setProperty("--mega-caret-left", Math.round(offset) + "px");
+  }
+
   dropdownItems.forEach(function (item) {
     var trigger = item.querySelector("button[aria-expanded]");
     if (!trigger) return;
+
+    item.addEventListener("mouseenter", function () {
+      alignMegaCaret(item);
+    });
 
     trigger.addEventListener("click", function () {
       var isOpen = item.classList.contains("is-open");
@@ -56,6 +71,7 @@
       if (!isOpen) {
         item.classList.add("is-open");
         trigger.setAttribute("aria-expanded", "true");
+        alignMegaCaret(item);
       }
     });
   });
@@ -132,7 +148,7 @@
         nameValue.trim() +
         ". Your " +
         serviceValue +
-        " inquiry has been validated. Connect this form endpoint or email engineering@shoonyansh.com directly for immediate scoping.";
+        " inquiry has been validated. Connect this form endpoint or email info@shoonyansh.com directly for immediate scoping.";
       contactForm.reset();
     });
   }
@@ -368,4 +384,78 @@
       startAuto();
     }
   }
+
+  /* Interactive 3D Mouse Parallax for Reusable Service Hero Stages */
+  var parallaxStages = document.querySelectorAll("[data-parallax-stage]");
+  var finePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  if (parallaxStages.length > 0 && !prefersReducedMotion && finePointer) {
+    parallaxStages.forEach(function (stage) {
+      var targetX = 0;
+      var targetY = 0;
+      var currentX = 0;
+      var currentY = 0;
+      var rafId = null;
+
+      function tick() {
+        currentX += (targetX - currentX) * 0.14;
+        currentY += (targetY - currentY) * 0.14;
+
+        var rx = 4 - currentY * 7;
+        var ry = -5 + currentX * 8;
+        stage.style.setProperty("--rx", rx.toFixed(2) + "deg");
+        stage.style.setProperty("--ry", ry.toFixed(2) + "deg");
+        stage.style.setProperty("--px", (currentX * 10).toFixed(1) + "px");
+        stage.style.setProperty("--py", (currentY * 8).toFixed(1) + "px");
+
+        if (Math.abs(targetX - currentX) > 0.002 || Math.abs(targetY - currentY) > 0.002) {
+          rafId = window.requestAnimationFrame(tick);
+        } else {
+          rafId = null;
+        }
+      }
+
+      function scheduleTick() {
+        if (!rafId) {
+          rafId = window.requestAnimationFrame(tick);
+        }
+      }
+
+      stage.addEventListener("mousemove", function (event) {
+        var rect = stage.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        targetX = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - 0.5) * 2));
+        targetY = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - 0.5) * 2));
+        scheduleTick();
+      });
+
+      stage.addEventListener("mouseleave", function () {
+        targetX = 0;
+        targetY = 0;
+        scheduleTick();
+      });
+    });
+  }
+
+  /* Careers Role Description Toggle ("View More" / "View Less") */
+  var jobToggles = document.querySelectorAll("[data-job-toggle]");
+  jobToggles.forEach(function (button) {
+    var targetId = button.getAttribute("aria-controls");
+    var panel = targetId ? document.getElementById(targetId) : null;
+    if (!panel) return;
+
+    button.addEventListener("click", function () {
+      var willOpen = panel.hasAttribute("hidden");
+      var label = button.querySelector("span");
+      if (willOpen) {
+        panel.removeAttribute("hidden");
+        button.setAttribute("aria-expanded", "true");
+        if (label) label.textContent = "View Less";
+      } else {
+        panel.setAttribute("hidden", "");
+        button.setAttribute("aria-expanded", "false");
+        if (label) label.textContent = "View More";
+      }
+    });
+  });
 })();

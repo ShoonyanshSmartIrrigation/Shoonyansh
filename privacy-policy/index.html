@@ -27,13 +27,111 @@
         <nav class="primary-nav" aria-label="Primary Navigation">
           <a href="../index.html" class="nav-link">Home</a>
           <a href="../about/index.html" class="nav-link">About Us</a>
-          <a href="../services/index.html" class="nav-link">Services</a>
+          <div class="nav-item nav-item--mega" data-dropdown>
+            <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true">
+              <span>Services</span>
+              <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="nav-panel nav-panel--mega">
+              <div class="mega-card">
+                <div class="mega-cols">
+                  <div class="mega-col mega-col--eng">
+                  <div class="mega-col__head">
+                    <span class="mega-col__head-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></span>
+                    <span class="mega-col__title">Engineering &amp; Automation</span>
+                  </div>
+                  <div class="mega-col__list">
+                  <a href="../services/embedded-systems/index.html" class="mega-item">
+                    <span class="mega-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><rect x="10" y="10" width="4" height="4" rx="0.5"/><path d="M9 4v3M12 4v3M15 4v3M9 17v3M12 17v3M15 17v3M4 9h3M4 12h3M4 15h3M17 9h3M17 12h3M17 15h3"/></svg></span>
+                    <span class="mega-item__body">
+                      <span class="mega-item__title">Embedded Systems</span>
+                      <span class="mega-item__desc">Firmware, microcontrollers &amp; protocols</span>
+                    </span>
+                    <svg class="mega-item__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                  </a>
+                  <a href="../services/electronics-solutions/index.html" class="mega-item">
+                    <span class="mega-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="10" r="1.5"/><circle cx="16" cy="14" r="1.5"/><circle cx="8" cy="16" r="1"/><path d="M9.5 10h3l1.5 4h.5M14 8h3M8 11.5V15"/></svg></span>
+                    <span class="mega-item__body">
+                      <span class="mega-item__title">Electronics Solutions</span>
+                      <span class="mega-item__desc">PCB design, circuits &amp; prototyping</span>
+                    </span>
+                    <svg class="mega-item__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                  </a>
+                  <a href="../services/electrical-solutions/index.html" class="mega-item">
+                    <span class="mega-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 4 14 11 14 10 22 20 10 13 10 13 2"/></svg></span>
+                    <span class="mega-item__body">
+                      <span class="mega-item__title">Electrical Solutions</span>
+                      <span class="mega-item__desc">Control panels &amp; industrial integration</span>
+                    </span>
+                    <svg class="mega-item__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                  </a>
+                  <a href="../services/industrial-automation/index.html" class="mega-item">
+                    <span class="mega-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M4 21V11l5 3V11l5 3V9l6 2v10"/><path d="M16 4h3v5h-3z"/><path d="M8 17h2M12 17h2"/></svg></span>
+                    <span class="mega-item__body">
+                      <span class="mega-item__title">Industrial Automation</span>
+                      <span class="mega-item__desc">PLC, SCADA &amp; factory automation</span>
+                    </span>
+                    <svg class="mega-item__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                  </a>
+                  </div>
+                  </div>
+                  <div class="mega-col mega-col--dig">
+                  <div class="mega-col__head">
+                    <span class="mega-col__head-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg></span>
+                    <span class="mega-col__title">Software &amp; Digital</span>
+                  </div>
+                  <div class="mega-col__list">
+                  <a href="../services/iot-solutions/index.html" class="mega-item">
+                    <span class="mega-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="1.5"/><path d="M8.5 14.5a5 5 0 010-7M15.5 7.5a5 5 0 010 7M5.5 17.5a9.2 9.2 0 010-13M18.5 4.5a9.2 9.2 0 010 13M10 20l2-7 2 7M10.7 18h2.6"/></svg></span>
+                    <span class="mega-item__body">
+                      <span class="mega-item__title">IoT Solutions</span>
+                      <span class="mega-item__desc">Connected sensors &amp; remote telemetry</span>
+                    </span>
+                    <svg class="mega-item__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                  </a>
+                  <a href="../services/web-mobile-apps/index.html" class="mega-item">
+                    <span class="mega-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="13" height="10" rx="1.5"/><path d="M5 18h6M8 14v4"/><rect x="16" y="8" width="6" height="12" rx="1.2"/></svg></span>
+                    <span class="mega-item__body">
+                      <span class="mega-item__title">Web &amp; Mobile Apps</span>
+                      <span class="mega-item__desc">Enterprise software &amp; digital platforms</span>
+                    </span>
+                    <svg class="mega-item__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                  </a>
+                  <a href="../services/technology-consulting/index.html" class="mega-item">
+                    <span class="mega-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-3M9 20v-5M13 20v-7M17 20v-9"/><path d="M4 13c4-1 8-4 13-9M13 4h4v4"/></svg></span>
+                    <span class="mega-item__body">
+                      <span class="mega-item__title">Technology Consulting &amp; Digital Transformation</span>
+                      <span class="mega-item__desc">Architecture advisory &amp; legacy modernization</span>
+                    </span>
+                    <svg class="mega-item__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                  </a>
+                  </div>
+                  </div>
+                </div>
+                <div class="mega-promo">
+                  <div class="mega-promo__art" aria-hidden="true">
+                    <span class="mega-promo__chip-label">IoT</span>
+                  </div>
+                  <svg class="mega-promo__swoosh" viewBox="0 0 180 90" fill="none" aria-hidden="true"><path d="M180 6C128 32 76 58 6 76C68 82 130 62 180 34Z" fill="#FC4F07"/></svg>
+                  <div class="mega-promo__body">
+                    <p class="mega-promo__title">Build your next <span>innovation.</span></p>
+                    <span class="mega-promo__rule" aria-hidden="true"></span>
+                    <p class="mega-promo__desc">Engineering meets digital technology.</p>
+                    <a href="../services/index.html" class="mega-promo__cta">
+                      <span>Explore Services</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
           <a href="../portfolio/index.html" class="nav-link">Portfolio</a>
           <a href="../careers/index.html" class="nav-link">Career</a>
           <a href="../blog/index.html" class="nav-link">Blogs</a>
         </nav>
         <div class="header-actions">
-          <a href="../contact/index.html" class="btn btn--primary header-cta">Contact Us</a>
+          <a href="../contact/index.html" class="btn btn--primary header-cta"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg><span>Contact Us</span></a>
           <button id="mobile-menu-toggle" type="button" class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
         </div>
       </div>
@@ -47,15 +145,65 @@
         <div class="container stack-md">
           <nav aria-label="Breadcrumb" class="breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true">/</span><span class="breadcrumb__current" aria-current="page">Privacy Policy</span></nav>
           <h1 class="text-display-lg text-carbon">Privacy Policy</h1>
-          <p class="text-mono-sm text-muted">EFFECTIVE DATE: 2026</p>
+          <p class="text-mono-sm text-muted">EFFECTIVE DATE: 01/06/2025</p>
           <div class="prose text-body-md text-charcoal">
-            <p>Shoonyansh Engineering &amp; Technology respects the confidentiality of visitor information and technical project briefs shared through our corporate website.</p>
-            <h2>Information Collected</h2>
-            <p>When you submit an inquiry or email our engineering desk, we collect the contact details and technical scope you voluntarily provide solely to evaluate and respond to your engineering request.</p>
-            <h2>Confidentiality of Engineering Specifications</h2>
-            <p>Schematics, bills of materials, PLC documentation, and system specifications submitted for quotation or review are handled strictly under internal engineering confidentiality controls and shared only with relevant group execution entities (Pride Automation, Sapionet, or Suffix Digital) when required to scope your project.</p>
-            <h2>Contact</h2>
-            <p>For data access, correction, or deletion requests, email <a href="mailto:engineering@shoonyansh.com" class="text-deep-sky">engineering@shoonyansh.com</a>.</p>
+            <p>At Shoonyansh Pvt Ltd, we are committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our services. Please read it carefully.</p>
+
+            <h2>1. Information We Collect</h2>
+            <ul>
+              <li><strong>Personal Information:</strong> When you interact with us, we may collect personal details such as your name, email address, phone number, company name, and other contact information.</li>
+              <li><strong>Usage Data:</strong> We collect information on how you access and use our website, including IP address, browser type, pages visited, and time spent on the site.</li>
+              <li><strong>Cookies and Tracking Technologies:</strong> We use cookies and similar technologies to enhance your experience, analyze traffic, and personalize content.</li>
+            </ul>
+
+            <h2>2. How We Use Your Information</h2>
+            <p>We use the information we collect to:</p>
+            <ul>
+              <li>Provide, operate, and maintain our services</li>
+              <li>Improve, personalize, and expand our services</li>
+              <li>Communicate with you, including sending updates, marketing materials, and responding to inquiries</li>
+              <li>Monitor and analyze usage to improve security and functionality</li>
+              <li>Comply with legal obligations</li>
+            </ul>
+
+            <h2>3. How We Share Your Information</h2>
+            <p>We do not sell your personal information. We may share information with:</p>
+            <ul>
+              <li><strong>Service Providers:</strong> Trusted third parties who assist in operating our business and services (e.g., hosting, analytics)</li>
+              <li><strong>Legal Requirements:</strong> When required by law or to protect rights and safety</li>
+              <li><strong>Business Transfers:</strong> In connection with mergers, acquisitions, or asset sales</li>
+            </ul>
+
+            <h2>4. Your Choices and Rights</h2>
+            <p>You have the right to:</p>
+            <ul>
+              <li>Access, update, or correct your personal information</li>
+              <li>Opt out of receiving marketing communications</li>
+              <li>Request deletion of your data (subject to legal and operational limits)</li>
+              <li>Control cookie preferences through your browser settings</li>
+            </ul>
+
+            <h2>5. Data Security</h2>
+            <p>We implement reasonable security measures to protect your data from unauthorized access, alteration, disclosure, or destruction. However, no method of transmission over the internet or electronic storage is completely secure.</p>
+
+            <h2>6. Retention of Data</h2>
+            <p>We retain your personal information only as long as necessary for the purposes outlined in this Privacy Policy or to comply with legal obligations.</p>
+
+            <h2>7. International Users</h2>
+            <p>If you are accessing our services from outside [Your Country], please be aware that your information may be transferred to, stored, and processed in [Your Country], where data protection laws may differ.</p>
+
+            <h2>8. Children&#39;s Privacy</h2>
+            <p>Our services are not directed to children under 13 (or applicable age in your jurisdiction). We do not knowingly collect personal data from children.</p>
+
+            <h2>9. Changes to This Policy</h2>
+            <p>We may update this Privacy Policy from time to time. We encourage you to review it periodically. Your continued use of our services after changes constitutes acceptance of the updated policy.</p>
+
+            <h2>10. Contact Us</h2>
+            <p>If you have any questions about this Privacy Policy, please contact us at:</p>
+            <p>
+              <strong>Email:</strong> <a href="mailto:info@shoonyansh.com" class="text-deep-sky">info@shoonyansh.com</a><br>
+              <strong>Address:</strong> 237, XION Mall, Near D-Mart, Behind Hotel Vivanta, Off Mumbai-Bangalore Highway, Hinjewadi, Pune &ndash; 411057
+            </p>
           </div>
         </div>
       </section>
@@ -97,7 +245,7 @@
               <span class="footer-contact__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
               </span>
-              <a href="mailto:Support@shoonyansh.com" class="footer-contact__value">Support@shoonyansh.com</a>
+              <a href="mailto:info@shoonyansh.com" class="footer-contact__value">info@shoonyansh.com</a>
             </div>
 
             <div class="footer-contact__item">
