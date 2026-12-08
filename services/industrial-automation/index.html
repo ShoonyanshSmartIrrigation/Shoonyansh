@@ -175,7 +175,30 @@
         </div>
       </div>
       <div id="mobile-nav-drawer" class="mobile-drawer" hidden>
-        <nav class="container mobile-drawer__nav" aria-label="Mobile Navigation"><a href="../../index.html" class="mobile-drawer__link">Home</a><a href="../../about/index.html" class="mobile-drawer__link">About Us</a><a href="../index.html" class="mobile-drawer__link" aria-current="page">Services</a><a href="../../portfolio/index.html" class="mobile-drawer__link">Portfolio</a><a href="../../careers/index.html" class="mobile-drawer__link">Career</a><a href="../../blog/index.html" class="mobile-drawer__link">Blogs</a><a href="../../contact/index.html" class="btn btn--primary mobile-drawer__cta">Contact Us</a></nav>
+        <nav class="container mobile-drawer__nav" aria-label="Mobile Navigation">
+          <a href="../../index.html" class="mobile-drawer__link">Home</a>
+          <a href="../../about/index.html" class="mobile-drawer__link">About Us</a>
+          <button type="button" class="mobile-drawer__trigger" data-mobile-submenu aria-expanded="false" aria-controls="mobile-services-submenu">
+            <span>Services</span>
+            <svg class="mobile-drawer__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div id="mobile-services-submenu" class="mobile-submenu" hidden>
+            <a href="../index.html" class="mobile-submenu__link mobile-submenu__link--all">All Services Overview</a>
+            <span class="mobile-submenu__group">Engineering &amp; Automation</span>
+            <a href="../embedded-systems/index.html" class="mobile-submenu__link">Embedded Systems</a>
+            <a href="../electronics-solutions/index.html" class="mobile-submenu__link">Electronics Solutions</a>
+            <a href="../electrical-solutions/index.html" class="mobile-submenu__link">Electrical Solutions</a>
+            <a href="index.html" class="mobile-submenu__link" aria-current="page">Industrial Automation</a>
+            <span class="mobile-submenu__group">Software &amp; Digital</span>
+            <a href="../iot-solutions/index.html" class="mobile-submenu__link">IoT Solutions</a>
+            <a href="../web-mobile-apps/index.html" class="mobile-submenu__link">Web &amp; Mobile Apps</a>
+            <a href="../technology-consulting/index.html" class="mobile-submenu__link">Technology Consulting &amp; Digital Transformation</a>
+          </div>
+          <a href="../../portfolio/index.html" class="mobile-drawer__link">Portfolio</a>
+          <a href="../../careers/index.html" class="mobile-drawer__link">Career</a>
+          <a href="../../blog/index.html" class="mobile-drawer__link">Blogs</a>
+          <a href="../../contact/index.html" class="btn btn--primary mobile-drawer__cta">Contact Us</a>
+        </nav>
       </div>
     </header>
 

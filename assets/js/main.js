@@ -12,35 +12,88 @@
   var prefersReducedMotion =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Mobile Drawer Toggle */
+  /* Mobile Drawer Toggle, Accordion Submenu & Auto-Reset */
+  var siteHeader = document.querySelector(".site-header");
   var menuToggle = document.getElementById("mobile-menu-toggle");
   var mobileDrawer = document.getElementById("mobile-nav-drawer");
 
+  function setMobileDrawerState(open) {
+    if (!menuToggle || !mobileDrawer) return;
+    if (open) {
+      mobileDrawer.removeAttribute("hidden");
+      menuToggle.setAttribute("aria-expanded", "true");
+      menuToggle.setAttribute("aria-label", "Close navigation menu");
+      menuToggle.innerHTML =
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>';
+    } else {
+      mobileDrawer.setAttribute("hidden", "");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation menu");
+      menuToggle.innerHTML =
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+    }
+  }
+
   if (menuToggle && mobileDrawer) {
     menuToggle.addEventListener("click", function () {
-      var willOpen = mobileDrawer.hasAttribute("hidden");
-      if (willOpen) {
-        mobileDrawer.removeAttribute("hidden");
-        menuToggle.setAttribute("aria-expanded", "true");
-        menuToggle.setAttribute("aria-label", "Close navigation menu");
-      } else {
-        mobileDrawer.setAttribute("hidden", "");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation menu");
+      setMobileDrawerState(mobileDrawer.hasAttribute("hidden"));
+    });
+
+    mobileDrawer.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        setMobileDrawerState(false);
+      });
+    });
+
+    mobileDrawer.querySelectorAll("[data-mobile-submenu]").forEach(function (btn) {
+      var targetId = btn.getAttribute("aria-controls");
+      var submenu = targetId ? document.getElementById(targetId) : null;
+      if (!submenu) return;
+      btn.addEventListener("click", function () {
+        var willOpen = submenu.hasAttribute("hidden");
+        if (willOpen) {
+          submenu.removeAttribute("hidden");
+          btn.setAttribute("aria-expanded", "true");
+        } else {
+          submenu.setAttribute("hidden", "");
+          btn.setAttribute("aria-expanded", "false");
+        }
+      });
+    });
+
+    document.addEventListener("click", function (event) {
+      if (
+        !mobileDrawer.hasAttribute("hidden") &&
+        siteHeader &&
+        !siteHeader.contains(event.target)
+      ) {
+        setMobileDrawerState(false);
       }
     });
 
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && !mobileDrawer.hasAttribute("hidden")) {
-        mobileDrawer.setAttribute("hidden", "");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open navigation menu");
+        setMobileDrawerState(false);
         menuToggle.focus();
       }
     });
+
+    if (window.matchMedia) {
+      var desktopQuery = window.matchMedia("(min-width: 1024px)");
+      var handleDesktopChange = function (e) {
+        if (e.matches && !mobileDrawer.hasAttribute("hidden")) {
+          setMobileDrawerState(false);
+        }
+      };
+      if (desktopQuery.addEventListener) {
+        desktopQuery.addEventListener("change", handleDesktopChange);
+      } else if (desktopQuery.addListener) {
+        desktopQuery.addListener(handleDesktopChange);
+      }
+    }
   }
 
-  /* Desktop Dropdown Keyboard Support */
+  /* Desktop Dropdown Keyboard & Touch Support */
   var dropdownItems = document.querySelectorAll("[data-dropdown]");
   function alignMegaCaret(item) {
     var megaCard = item.querySelector(".mega-card");
@@ -72,6 +125,8 @@
         item.classList.add("is-open");
         trigger.setAttribute("aria-expanded", "true");
         alignMegaCaret(item);
+      } else {
+        trigger.blur();
       }
     });
   });
