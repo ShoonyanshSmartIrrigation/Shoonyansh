@@ -582,4 +582,247 @@
       });
     }
   }
+
+  /* 3D Perspective Portfolio Showcase */
+  var portfolioShowcases = document.querySelectorAll("[data-portfolio-3d]");
+  portfolioShowcases.forEach(function (root) {
+    var stage = root.querySelector("[data-portfolio-stage]");
+    var track = root.querySelector("[data-portfolio-track]");
+    var cards = Array.prototype.slice.call(root.querySelectorAll(".portfolio-3d-card"));
+
+    if (!stage || !track || cards.length === 0) return;
+
+    var total = cards.length;
+    var active = 0;
+    var autoTimer = null;
+    var isDragging = false;
+    var pauseUntil = 0;
+    var AUTO_INTERVAL_MS = 3500;
+
+    function normalizeOffset(index, centerIdx) {
+      var raw = (index - centerIdx + total) % total;
+      var half = Math.floor(total / 2);
+      if (raw > half) raw -= total;
+      return raw;
+    }
+
+    function syncStageHeight() {
+      var maxH = 0;
+      cards.forEach(function (card) {
+        if (card.offsetHeight > maxH) maxH = card.offsetHeight;
+      });
+      if (maxH > 0) {
+        track.style.height = Math.ceil(maxH * 1.1) + 48 + "px";
+      }
+    }
+
+    function syncFocusability() {
+      cards.forEach(function (card, idx) {
+        var isCenter = idx === active;
+        card.setAttribute("aria-hidden", isCenter ? "false" : "true");
+        card.querySelectorAll("a, button").forEach(function (el) {
+          if (isCenter) {
+            el.removeAttribute("tabindex");
+          } else {
+            el.setAttribute("tabindex", "-1");
+          }
+        });
+      });
+    }
+
+    function render(instant) {
+      cards.forEach(function (card, idx) {
+        var prevPos = card.hasAttribute("data-pos") ? parseInt(card.getAttribute("data-pos"), 10) : null;
+        var pos = normalizeOffset(idx, active);
+        var wrappedAcrossBack = !instant && prevPos !== null && Math.abs(pos - prevPos) > 3;
+
+        if (wrappedAcrossBack || instant) {
+          card.style.transition = "none";
+        }
+        card.setAttribute("data-pos", String(pos));
+        if (idx !== active && card.classList.contains("is-specs-open")) {
+          card.classList.remove("is-specs-open");
+          card.querySelectorAll("[data-specs-toggle]").forEach(function (b) {
+            b.setAttribute("aria-expanded", "false");
+          });
+        }
+        if (wrappedAcrossBack || instant) {
+          void card.offsetWidth;
+          window.requestAnimationFrame(function () {
+            card.style.transition = "";
+          });
+        }
+      });
+
+      syncFocusability();
+    }
+
+    function hasKeyboardFocus() {
+      try {
+        return !!stage.querySelector("a:focus-visible, button:focus-visible");
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function canAutoAdvance() {
+      return (
+        !prefersReducedMotion &&
+        !isDragging &&
+        !document.hidden &&
+        Date.now() >= pauseUntil &&
+        !hasKeyboardFocus() &&
+        !root.querySelector(".portfolio-3d-card[data-pos='0']:hover, .portfolio-3d-card.is-specs-open")
+      );
+    }
+
+    function startAuto() {
+      if (autoTimer) window.clearInterval(autoTimer);
+      if (prefersReducedMotion) return;
+      autoTimer = window.setInterval(function () {
+        if (canAutoAdvance()) {
+          active = (active + 1) % total;
+          render(false);
+        }
+      }, AUTO_INTERVAL_MS);
+    }
+
+    function goTo(index, fromUser) {
+      active = ((index % total) + total) % total;
+      render(false);
+      if (fromUser) {
+        startAuto();
+      }
+    }
+
+    root.classList.add("is-3d-ready");
+    track.classList.remove("grid-2");
+
+    cards.forEach(function (card, idx) {
+      card.addEventListener("click", function (event) {
+        if (idx !== active) {
+          event.preventDefault();
+          goTo(idx, true);
+          return;
+        }
+        if (
+          !event.target.closest("a, button") &&
+          window.matchMedia &&
+          window.matchMedia("(hover: none)").matches
+        ) {
+          var willOpen = !card.classList.contains("is-specs-open");
+          card.classList.toggle("is-specs-open", willOpen);
+          card.querySelectorAll("[data-specs-toggle]").forEach(function (b) {
+            b.setAttribute("aria-expanded", willOpen ? "true" : "false");
+          });
+        }
+      });
+
+      card.querySelectorAll("[data-specs-toggle]").forEach(function (specBtn) {
+        specBtn.addEventListener("click", function (event) {
+          event.stopPropagation();
+          if (idx !== active) {
+            goTo(idx, true);
+            return;
+          }
+          var willOpen = !card.classList.contains("is-specs-open");
+          card.classList.toggle("is-specs-open", willOpen);
+          card.querySelectorAll("[data-specs-toggle]").forEach(function (b) {
+            b.setAttribute("aria-expanded", willOpen ? "true" : "false");
+          });
+        });
+      });
+    });
+
+    stage.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        goTo(active - 1, true);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        goTo(active + 1, true);
+      }
+    });
+
+    var dragStartX = null;
+    var dragStartY = null;
+
+    track.addEventListener(
+      "pointerdown",
+      function (event) {
+        if (event.target.closest("a, button")) return;
+        isDragging = true;
+        dragStartX = event.clientX;
+        dragStartY = event.clientY;
+      },
+      { passive: true }
+    );
+
+    track.addEventListener(
+      "pointerup",
+      function (event) {
+        isDragging = false;
+        if (dragStartX === null) return;
+        var dx = event.clientX - dragStartX;
+        var dy = event.clientY - dragStartY;
+        dragStartX = null;
+        dragStartY = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          goTo(dx < 0 ? active + 1 : active - 1, true);
+        }
+      },
+      { passive: true }
+    );
+
+    track.addEventListener(
+      "pointercancel",
+      function () {
+        isDragging = false;
+        dragStartX = null;
+        dragStartY = null;
+      },
+      { passive: true }
+    );
+
+    root.querySelectorAll("[data-screen-viewer]").forEach(function (viewer) {
+      var imgs = viewer.querySelectorAll("[data-screen-img]");
+      var btns = viewer.querySelectorAll("[data-screen-btn]");
+      btns.forEach(function (btn) {
+        btn.addEventListener("click", function (event) {
+          event.stopPropagation();
+          pauseUntil = Date.now() + 7000;
+          var targetId = btn.getAttribute("data-screen-btn");
+          imgs.forEach(function (img) {
+            img.classList.toggle("is-active", img.getAttribute("data-screen-img") === targetId);
+          });
+          btns.forEach(function (b) {
+            b.classList.toggle("is-active", b.getAttribute("data-screen-btn") === targetId);
+          });
+        });
+      });
+    });
+
+    if (window.location.hash) {
+      var hashId = window.location.hash.slice(1);
+      var hashIdx = cards.findIndex(function (card) {
+        return card.id === hashId;
+      });
+      if (hashIdx >= 0) active = hashIdx;
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        if (autoTimer) window.clearInterval(autoTimer);
+        autoTimer = null;
+      } else {
+        startAuto();
+      }
+    });
+
+    syncStageHeight();
+    render(true);
+    startAuto();
+    window.addEventListener("resize", syncStageHeight);
+    window.addEventListener("load", syncStageHeight);
+  });
 })();
