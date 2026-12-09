@@ -589,11 +589,13 @@
     var stage = root.querySelector("[data-portfolio-stage]");
     var track = root.querySelector("[data-portfolio-track]");
     var cards = Array.prototype.slice.call(root.querySelectorAll(".portfolio-3d-card"));
+    var dotsHost = root.querySelector("[data-portfolio-dots]");
 
     if (!stage || !track || cards.length === 0) return;
 
     var total = cards.length;
     var active = 0;
+    var dots = [];
     var autoTimer = null;
     var isDragging = false;
     var pauseUntil = 0;
@@ -654,6 +656,12 @@
         }
       });
 
+      dots.forEach(function (dot, idx) {
+        var isAct = idx === active;
+        dot.classList.toggle("is-active", isAct);
+        dot.setAttribute("aria-current", isAct ? "true" : "false");
+      });
+
       syncFocusability();
     }
 
@@ -693,6 +701,21 @@
       if (fromUser) {
         startAuto();
       }
+    }
+
+    if (dotsHost) {
+      dotsHost.innerHTML = "";
+      cards.forEach(function (_, idx) {
+        var dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "portfolio-3d-dot" + (idx === 0 ? " is-active" : "");
+        dot.setAttribute("aria-label", "View project " + (idx + 1));
+        dot.addEventListener("click", function () {
+          goTo(idx, true);
+        });
+        dotsHost.appendChild(dot);
+        dots.push(dot);
+      });
     }
 
     root.classList.add("is-3d-ready");

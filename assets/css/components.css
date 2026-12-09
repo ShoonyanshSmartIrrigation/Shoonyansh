@@ -4225,10 +4225,25 @@ a.channel-row__value:hover {
 }
 
 /* 3D Perspective Portfolio Showcase */
+.portfolio-showcase-section {
+  padding-block: 28px 48px;
+  border-bottom: 1px solid var(--outline-light);
+}
+
+.portfolio-showcase-section .group-header-centered {
+  margin-bottom: 18px;
+}
+
+@media (min-width: 768px) {
+  .portfolio-showcase-section {
+    padding-block: 36px 56px;
+  }
+}
+
 .portfolio-showcase {
   display: flex;
   flex-direction: column;
-  gap: var(--gutter-lg);
+  gap: var(--gutter-md);
 }
 
 .portfolio-3d-media {
@@ -4328,12 +4343,12 @@ a.channel-row__value:hover {
   display: inline-flex;
   align-items: center;
   padding: 5px 11px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-full);
   background-color: rgba(255, 255, 255, 0.94);
   border: 1px solid rgba(20, 23, 32, 0.1);
   box-shadow: 0 4px 12px -4px rgba(14, 20, 32, 0.14);
   backdrop-filter: blur(8px);
-  color: var(--on-surface-carbon);
+  color: var(--on-surface);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 600;
@@ -4353,8 +4368,8 @@ a.channel-row__value:hover {
 }
 
 .portfolio-3d-rest-title {
-  color: var(--on-surface-carbon);
-  font-family: var(--font-heading);
+  color: var(--on-surface);
+  font-family: var(--font-display);
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.25;
@@ -4368,11 +4383,11 @@ a.channel-row__value:hover {
   flex-shrink: 0;
   pointer-events: auto;
   padding: 6px 12px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-full);
   border: 1px solid rgba(52, 65, 254, 0.24);
   background-color: var(--color-cobalt);
   color: #ffffff;
-  font-family: var(--font-heading);
+  font-family: var(--font-display);
   font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
@@ -4385,7 +4400,7 @@ a.channel-row__value:hover {
   display: inline-flex;
   gap: 3px;
   padding: 3px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-full);
   background-color: rgba(255, 255, 255, 0.94);
   border: 1px solid rgba(20, 23, 32, 0.12);
   box-shadow: 0 4px 12px -4px rgba(14, 20, 32, 0.14);
@@ -4395,10 +4410,10 @@ a.channel-row__value:hover {
 .portfolio-screen-btn {
   padding: 4px 10px;
   border: 0;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-full);
   background: transparent;
   color: var(--on-surface-muted);
-  font-family: var(--font-heading);
+  font-family: var(--font-display);
   font-size: 0.72rem;
   font-weight: 600;
   cursor: pointer;
@@ -4424,7 +4439,7 @@ a.channel-row__value:hover {
   padding: 16px 18px;
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.92) 0%, rgba(242, 246, 255, 0.9) 100%);
   backdrop-filter: blur(14px) saturate(140%);
-  color: var(--on-surface-carbon);
+  color: var(--on-surface);
   opacity: 0;
   pointer-events: none;
   transform: translateY(8px);
@@ -4440,8 +4455,8 @@ a.channel-row__value:hover {
 
 .portfolio-3d-overlay-title {
   margin: 0;
-  color: var(--on-surface-carbon);
-  font-family: var(--font-heading);
+  color: var(--on-surface);
+  font-family: var(--font-display);
   font-size: 1.2rem;
   font-weight: 700;
   line-height: 1.25;
@@ -4469,7 +4484,7 @@ a.channel-row__value:hover {
 
 .portfolio-3d-chip {
   padding: 4px 10px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-full);
   background-color: #ffffff;
   border: 1px solid var(--outline-light);
   color: var(--on-surface-secondary);
@@ -4496,7 +4511,7 @@ a.channel-row__value:hover {
   border-radius: 50%;
   border: 1px solid var(--outline-light);
   background: #ffffff;
-  color: var(--on-surface-carbon);
+  color: var(--on-surface);
   font-size: 1.15rem;
   line-height: 1;
   align-items: center;
@@ -4532,12 +4547,43 @@ a.channel-row__value:hover {
   }
 }
 
+.portfolio-3d-dots {
+  display: none;
+}
+
+.portfolio-showcase.is-3d-ready .portfolio-3d-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.portfolio-3d-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--outline-light);
+  cursor: pointer;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.portfolio-3d-dot:hover {
+  background-color: var(--color-cobalt-light);
+}
+
+.portfolio-3d-dot.is-active {
+  width: 28px;
+  background-color: var(--color-cobalt);
+}
+
 .portfolio-showcase.is-3d-ready .portfolio-3d-stage {
   position: relative;
   perspective: 1450px;
   perspective-origin: 50% 48%;
   overflow: hidden;
-  padding-block: 24px 32px;
+  padding-block: 18px 20px;
   outline: none;
   --card-w: min(86vw, 360px);
   --card-h: 340px;
@@ -4724,6 +4770,86 @@ a.channel-row__value:hover {
   }
 }
 
+/* Client Logos Showcase */
+.clients-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.client-tile {
+  width: calc((100% - 12px) / 2);
+  background-color: var(--surface-primary);
+  border: 1px solid var(--outline-light);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px -8px rgba(20, 23, 32, 0.08);
+  transition:
+    border-color var(--duration-surface) var(--ease-standard),
+    box-shadow var(--duration-surface) var(--ease-standard),
+    transform var(--duration-surface) var(--ease-standard);
+}
+
+.client-tile:hover {
+  border-color: rgba(52, 65, 254, 0.35);
+  box-shadow: 0 16px 30px -16px rgba(52, 65, 254, 0.24);
+  transform: translateY(-2px);
+}
+
+.client-tile__logo {
+  width: 100%;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.client-tile__logo img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+@media (min-width: 640px) {
+  .clients-grid {
+    gap: 16px;
+  }
+
+  .client-tile {
+    width: calc((100% - 32px) / 3);
+    padding: 16px 18px;
+  }
+
+  .client-tile__logo {
+    height: 78px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .clients-grid {
+    gap: 18px;
+  }
+
+  .client-tile {
+    width: calc((100% - 72px) / 5);
+    padding: 18px 20px;
+  }
+
+  .client-tile__logo {
+    height: 82px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal-on-scroll,
   .service-reveal,
@@ -4748,7 +4874,8 @@ a.channel-row__value:hover {
 
   .cap-track,
   .cap-flip__inner,
-  .portfolio-showcase.is-3d-ready .portfolio-3d-card {
+  .portfolio-showcase.is-3d-ready .portfolio-3d-card,
+  .client-tile {
     transition: none !important;
   }
 }
