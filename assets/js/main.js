@@ -513,4 +513,73 @@
       }
     });
   });
+
+  /* Animated Organization Metric Counters */
+  var metricNodes = document.querySelectorAll("[data-count-target]");
+
+  function formatMetricValue(val, pad, suffix) {
+    var text = String(val);
+    while (text.length < pad) {
+      text = "0" + text;
+    }
+    return text + suffix;
+  }
+
+  function animateMetricNode(el, delay) {
+    if (el.dataset.counted === "true") return;
+    el.dataset.counted = "true";
+
+    var target = parseInt(el.getAttribute("data-count-target"), 10);
+    if (isNaN(target)) return;
+    var pad = parseInt(el.getAttribute("data-count-pad") || "0", 10);
+    var suffix = el.getAttribute("data-count-suffix") || "";
+    var duration = 1000;
+
+    el.textContent = formatMetricValue(0, pad, suffix);
+
+    window.setTimeout(function () {
+      var startTime = null;
+      function step(now) {
+        if (!startTime) startTime = now;
+        var elapsed = now - startTime;
+        var progress = Math.min(1, elapsed / duration);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        var current = Math.round(target * eased);
+        el.textContent = formatMetricValue(current, pad, suffix);
+
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        } else {
+          el.textContent = formatMetricValue(target, pad, suffix);
+          el.classList.add("is-counted");
+        }
+      }
+      window.requestAnimationFrame(step);
+    }, delay);
+  }
+
+  if (metricNodes.length > 0 && !prefersReducedMotion && "requestAnimationFrame" in window) {
+    if ("IntersectionObserver" in window) {
+      var metricObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var idx = Array.prototype.indexOf.call(metricNodes, entry.target);
+              animateMetricNode(entry.target, Math.max(0, idx) * 90);
+              metricObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+
+      metricNodes.forEach(function (node) {
+        metricObserver.observe(node);
+      });
+    } else {
+      metricNodes.forEach(function (node, idx) {
+        animateMetricNode(node, idx * 90);
+      });
+    }
+  }
 })();

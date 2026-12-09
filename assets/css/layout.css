@@ -193,27 +193,48 @@
 .brand-link {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   flex-shrink: 0;
   padding-block: 4px;
   max-width: calc(100% - 60px);
+  text-decoration: none;
+  border-bottom: 0;
 }
 
 .brand-logo {
   height: 24px;
   width: auto;
   display: block;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 19px;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  color: var(--color-carbon-black);
+  white-space: nowrap;
 }
 
 @media (min-width: 480px) {
   .brand-logo {
     height: 28px;
   }
+
+  .brand-name {
+    font-size: 20px;
+  }
 }
 
 @media (min-width: 768px) {
   .brand-logo {
     height: 34px;
+  }
+
+  .brand-name {
+    font-size: 22px;
   }
 }
 
@@ -222,16 +243,17 @@
   align-items: center;
   width: fit-content;
   max-width: 100%;
-  padding: 8px 11px;
-  border-radius: var(--radius-default);
+  padding: 6px 10px;
+  border-radius: 6px;
   background-color: var(--color-white);
-  border-bottom: 3px solid var(--color-cobalt);
+  text-decoration: none;
+  border-bottom: 0;
 }
 
 .footer-brand-plaque .brand-logo {
-  height: 20px;
-  width: auto;
+  width: 132px;
   max-width: 100%;
+  height: auto;
 }
 
 .primary-nav {
