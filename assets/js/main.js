@@ -848,4 +848,61 @@
     window.addEventListener("resize", syncStageHeight);
     window.addEventListener("load", syncStageHeight);
   });
+
+  /* PrideCircuit Store Advertising Card & Bottom-Right Trigger Tab */
+  var promoRoots = document.querySelectorAll("[data-pride-promo]");
+  promoRoots.forEach(function (root) {
+    var card = root.querySelector(".pride-promo-card");
+    var toggleBtn = root.querySelector("[data-promo-toggle]");
+    var closeBtn = root.querySelector("[data-promo-close]");
+    if (!card || !toggleBtn) return;
+
+    var hideTimer = null;
+
+    function setPromoOpen(open, restoreFocus) {
+      if (hideTimer) {
+        window.clearTimeout(hideTimer);
+        hideTimer = null;
+      }
+
+      root.classList.toggle("is-card-open", open);
+      toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+
+      if (open) {
+        card.removeAttribute("hidden");
+        window.requestAnimationFrame(function () {
+          card.classList.add("is-open");
+        });
+      } else {
+        card.classList.remove("is-open");
+        if (restoreFocus && card.contains(document.activeElement)) {
+          toggleBtn.focus();
+        }
+        if (prefersReducedMotion) {
+          card.setAttribute("hidden", "");
+        } else {
+          hideTimer = window.setTimeout(function () {
+            card.setAttribute("hidden", "");
+          }, 280);
+        }
+      }
+    }
+
+    toggleBtn.addEventListener("click", function () {
+      var isCurrentlyOpen = !card.hasAttribute("hidden") && card.classList.contains("is-open");
+      setPromoOpen(!isCurrentlyOpen, false);
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", function () {
+        setPromoOpen(false, true);
+      });
+    }
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !card.hasAttribute("hidden")) {
+        setPromoOpen(false, true);
+      }
+    });
+  });
 })();

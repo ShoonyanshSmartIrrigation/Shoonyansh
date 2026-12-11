@@ -4850,6 +4850,231 @@ a.channel-row__value:hover {
   }
 }
 
+/* PrideCircuit Advertising Tab & Floating Promo Card */
+.pride-shop-tab {
+  position: fixed;
+  right: 0;
+  bottom: 16px;
+  z-index: 42;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 11px 9px;
+  border: 0;
+  border-radius: 14px 0 0 14px;
+  background: linear-gradient(180deg, #ff6c29 0%, #fc4f07 100%);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: -4px 10px 24px -6px rgba(252, 79, 7, 0.48);
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease,
+    padding-inline 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.pride-promo-widget.is-card-open .pride-shop-tab {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(100%);
+}
+
+.pride-shop-tab:hover,
+.pride-shop-tab:focus-visible {
+  padding-inline: 12px 10px;
+  box-shadow: -6px 14px 28px -6px rgba(252, 79, 7, 0.62);
+}
+
+.pride-shop-tab svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.pride-promo-card {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 44;
+  transform-origin: bottom right;
+  background-color: #ffffff;
+  border: 1.5px solid rgba(252, 79, 7, 0.5);
+  border-radius: 18px;
+  padding: 14px 16px;
+  box-shadow: 0 22px 48px -12px rgba(20, 23, 32, 0.22), 0 6px 18px -6px rgba(252, 79, 7, 0.14);
+  opacity: 0;
+  transform: translate3d(12px, 10px, 0) scale(0.95);
+  transition:
+    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pride-promo-card.is-open {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.pride-promo-card__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  color: var(--on-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.pride-promo-card__close:hover,
+.pride-promo-card__close:focus-visible {
+  background-color: var(--surface-alt);
+  color: var(--color-signal-orange);
+}
+
+.pride-promo-card__close svg {
+  width: 16px;
+  height: 16px;
+}
+
+.pride-promo-card__inner {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.pride-promo-card__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pride-promo-card__media img {
+  width: 100%;
+  max-width: 132px;
+  height: auto;
+  display: block;
+}
+
+.pride-promo-card__content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding-right: 18px;
+}
+
+.pride-promo-card__logo {
+  width: 152px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.pride-promo-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--on-surface);
+}
+
+.pride-promo-card__desc {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--on-surface-muted);
+}
+
+.pride-promo-card__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 4px;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, #ff621c 0%, #fc4f07 100%);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px -6px rgba(252, 79, 7, 0.45);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+.pride-promo-card__cta:hover,
+.pride-promo-card__cta:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px -6px rgba(252, 79, 7, 0.58);
+  filter: brightness(1.04);
+}
+
+.pride-promo-card__cta svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .pride-shop-tab {
+    bottom: 24px;
+  }
+
+  .pride-promo-card {
+    left: auto;
+    right: 22px;
+    bottom: 22px;
+    width: min(468px, calc(100vw - 44px));
+    border-radius: 20px;
+    padding: 18px 20px;
+  }
+
+  .pride-promo-card__inner {
+    grid-template-columns: 128px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .pride-promo-card__logo {
+    width: 176px;
+  }
+
+  .pride-promo-card__title {
+    font-size: 1.04rem;
+  }
+
+  .pride-promo-card__desc {
+    font-size: 0.86rem;
+  }
+
+  .pride-promo-card__cta {
+    padding: 9px 18px;
+    font-size: 0.86rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal-on-scroll,
   .service-reveal,
@@ -4875,7 +5100,10 @@ a.channel-row__value:hover {
   .cap-track,
   .cap-flip__inner,
   .portfolio-showcase.is-3d-ready .portfolio-3d-card,
-  .client-tile {
+  .client-tile,
+  .pride-shop-tab,
+  .pride-promo-card,
+  .pride-promo-card__cta {
     transition: none !important;
   }
 }
