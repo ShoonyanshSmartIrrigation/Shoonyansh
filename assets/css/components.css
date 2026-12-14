@@ -686,6 +686,10 @@ textarea.form-control {
   color: var(--color-error);
 }
 
+.form-honeypot {
+  display: none !important;
+}
+
 /* Prose Articles (Blog & Legal) */
 .prose {
   max-width: 72ch;
@@ -3768,6 +3772,12 @@ textarea.form-control {
 
 .btn--scoping-submit:hover .btn__arrow {
   transform: translateX(3px);
+}
+
+.btn--scoping-submit:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .scoping-card__footer-art {

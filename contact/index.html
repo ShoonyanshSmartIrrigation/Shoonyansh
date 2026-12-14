@@ -240,7 +240,13 @@
             </div>
 
             <div class="scoping-card__body">
-              <form id="project-inquiry-form" class="form-grid" novalidate>
+              <form id="project-inquiry-form" class="form-grid" method="POST" novalidate>
+                <!-- Paste your Web3Forms access key below (or set action="https://formspree.io/f/YOUR_ID" on the form tag) -->
+                <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+                <input type="hidden" name="subject" value="New Engineering Inquiry — Shoonyansh">
+                <input type="hidden" name="from_name" value="Shoonyansh Website">
+                <input type="checkbox" name="botcheck" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
                 <div class="form-grid form-grid--2">
                   <div class="form-field">
                     <label for="full-name" class="form-label">

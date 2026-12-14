@@ -171,6 +171,10 @@
   }
 
   if (contactForm && formStatus) {
+    var submitButton = contactForm.querySelector('button[type="submit"]');
+    var submitLabel = submitButton ? submitButton.querySelector("span") : null;
+    var defaultSubmitText = submitLabel ? submitLabel.textContent : "Submit Engineering Inquiry";
+
     contactForm.addEventListener("submit", function (event) {
       event.preventDefault();
 
@@ -193,18 +197,95 @@
         return;
       }
 
-      var nameValue = (contactForm.querySelector("#full-name") || {}).value || "there";
-      var serviceValue = (contactForm.querySelector("#service-scope") || {}).value || "engineering";
+      var fullName = ((contactForm.querySelector("#full-name") || {}).value || "").trim();
+      var company = ((contactForm.querySelector("#company-name") || {}).value || "").trim();
+      var email = ((contactForm.querySelector("#work-email") || {}).value || "").trim();
+      var service = ((contactForm.querySelector("#service-scope") || {}).value || "").trim();
+      var brief = ((contactForm.querySelector("#project-brief") || {}).value || "").trim();
+      var botcheck = Boolean((contactForm.querySelector('input[name="botcheck"]') || {}).checked);
+      var accessKey = ((contactForm.querySelector('input[name="access_key"]') || {}).value || "").trim();
+      var customAction = (contactForm.getAttribute("action") || "").trim();
+      var isFormspree = /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9_-]+$/.test(customAction);
+      var hasWeb3Key = Boolean(accessKey) && accessKey !== "YOUR_WEB3FORMS_ACCESS_KEY";
 
+      if (!isFormspree && !hasWeb3Key) {
+        formStatus.hidden = false;
+        formStatus.className = "form-status form-status--error";
+        formStatus.textContent =
+          "Direct form delivery is awaiting an access key. Please email info@shoonyansh.com or call +91-77688 00333 directly.";
+        return;
+      }
+
+      var endpoint = isFormspree ? customAction : "https://api.web3forms.com/submit";
+      var payload = isFormspree
+        ? {
+            fullName: fullName,
+            company: company,
+            email: email,
+            service: service,
+            brief: brief,
+            _replyto: email,
+            _subject: "New Engineering Inquiry from " + fullName
+          }
+        : {
+            access_key: accessKey,
+            subject: ((contactForm.querySelector('input[name="subject"]') || {}).value || "New Engineering Inquiry — Shoonyansh"),
+            from_name: ((contactForm.querySelector('input[name="from_name"]') || {}).value || "Shoonyansh Website"),
+            replyto: email,
+            name: fullName,
+            company: company,
+            email: email,
+            service: service,
+            message: brief,
+            botcheck: botcheck
+          };
+
+      if (submitButton) submitButton.disabled = true;
+      if (submitLabel) submitLabel.textContent = "Sending Inquiry...";
       formStatus.hidden = false;
-      formStatus.className = "form-status form-status--success";
-      formStatus.textContent =
-        "Thank you, " +
-        nameValue.trim() +
-        ". Your " +
-        serviceValue +
-        " inquiry has been validated. Connect this form endpoint or email info@shoonyansh.com directly for immediate scoping.";
-      contactForm.reset();
+      formStatus.className = "form-status";
+      formStatus.textContent = "Sending your project inquiry...";
+
+      window
+        .fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify(payload)
+        })
+        .then(function (response) {
+          return response.json().catch(function () {
+            return {};
+          }).then(function (data) {
+            if (!response.ok || (data && data.success === false)) {
+              throw new Error((data && data.message) || "Submission failed");
+            }
+            return data;
+          });
+        })
+        .then(function () {
+          formStatus.hidden = false;
+          formStatus.className = "form-status form-status--success";
+          formStatus.textContent =
+            "Thank you, " +
+            fullName +
+            ". Your " +
+            service +
+            " inquiry has been sent to info@shoonyansh.com. Our engineering team will respond shortly.";
+          contactForm.reset();
+        })
+        .catch(function () {
+          formStatus.hidden = false;
+          formStatus.className = "form-status form-status--error";
+          formStatus.textContent =
+            "Unable to send right now. Please email info@shoonyansh.com or call +91-77688 00333 directly.";
+        })
+        .finally(function () {
+          if (submitButton) submitButton.disabled = false;
+          if (submitLabel) submitLabel.textContent = defaultSubmitText;
+        });
     });
   }
 
