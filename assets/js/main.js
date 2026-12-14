@@ -493,25 +493,25 @@
   }
 
   /* Careers Role Description Toggle ("View More" / "View Less") */
-  var jobToggles = document.querySelectorAll("[data-job-toggle]");
-  jobToggles.forEach(function (button) {
+  document.addEventListener("click", function (event) {
+    var button = event.target && event.target.closest ? event.target.closest("[data-job-toggle]") : null;
+    if (!button) return;
+
     var targetId = button.getAttribute("aria-controls");
     var panel = targetId ? document.getElementById(targetId) : null;
     if (!panel) return;
 
-    button.addEventListener("click", function () {
-      var willOpen = panel.hasAttribute("hidden");
-      var label = button.querySelector("span");
-      if (willOpen) {
-        panel.removeAttribute("hidden");
-        button.setAttribute("aria-expanded", "true");
-        if (label) label.textContent = "View Less";
-      } else {
-        panel.setAttribute("hidden", "");
-        button.setAttribute("aria-expanded", "false");
-        if (label) label.textContent = "View More";
-      }
-    });
+    var willOpen = panel.hasAttribute("hidden");
+    var label = button.querySelector("span");
+    if (willOpen) {
+      panel.removeAttribute("hidden");
+      button.setAttribute("aria-expanded", "true");
+      if (label) label.textContent = "View Less";
+    } else {
+      panel.setAttribute("hidden", "");
+      button.setAttribute("aria-expanded", "false");
+      if (label) label.textContent = "View More";
+    }
   });
 
   /* Animated Organization Metric Counters */

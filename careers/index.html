@@ -218,12 +218,18 @@
 
       <section class="section section--alt" aria-labelledby="openings-heading">
         <div class="container">
-          <div class="section-header">
-            <div class="eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span><span class="text-label-sm text-charcoal">Open Positions</span></div>
-            <h2 id="openings-heading" class="text-headline-lg text-charcoal">Current Career Opportunities</h2>
+          <div class="section-header careers-section-head">
+            <div class="stack-xs">
+              <div class="eyebrow"><span class="eyebrow__rule" aria-hidden="true"></span><span class="text-label-sm text-charcoal">Open Positions</span></div>
+              <h2 id="openings-heading" class="text-headline-lg text-charcoal">Current Career Opportunities</h2>
+            </div>
+            <a href="admin/index.html" class="careers-manage-link" data-careers-manage-link hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              <span>Post / Manage Openings</span>
+            </a>
           </div>
 
-          <ol class="job-timeline">
+          <ol class="job-timeline" data-careers-list>
             <li class="job-node">
               <span class="job-node__dot" aria-hidden="true">01</span>
               <article class="job-card">
@@ -469,6 +475,9 @@
       <div class="footer-bottom"><div class="container footer-bottom__inner"><p>&copy; 2026 Shoonyansh Engineering &amp; Technology. All rights reserved.</p><div class="footer-legal"><a href="../privacy-policy/index.html">Privacy Policy</a><a href="../terms-and-conditions/index.html">Terms &amp; Conditions</a><a href="#top" class="footer-top-link"><span>Back to Top</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a></div></div></div>
     </footer>
   </div>
+  <script src="../assets/data/careers.js" defer></script>
+  <script src="../assets/js/careers.js" defer></script>
+  <script type="module" src="../assets/js/firebase-careers.js"></script>
   <script src="../assets/js/main.js" defer></script>
 </body>
 </html>

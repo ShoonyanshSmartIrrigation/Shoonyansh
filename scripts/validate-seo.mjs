@@ -30,6 +30,7 @@ for (const file of htmlFiles) {
   const rel = path.relative(root, file).replace(/\\/g, "/");
   const html = fs.readFileSync(file, "utf8");
   const is404 = rel === "404.html";
+  const isNoIndex = is404 || /<meta\s+name="robots"\s+content="[^"]*\bnoindex\b/i.test(html);
   const isLegal = rel.startsWith("privacy-policy/") || rel.startsWith("terms-and-conditions/");
 
   // 1. Check exactly one <h1>
@@ -58,7 +59,7 @@ for (const file of htmlFiles) {
   }
 
   // 4. Meta description, canonical, OG tags (for indexable pages)
-  if (!is404) {
+  if (!isNoIndex) {
     const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i);
     if (!descMatch) {
       errors.push(`${rel}: missing meta description`);

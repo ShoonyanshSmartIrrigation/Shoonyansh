@@ -2891,6 +2891,296 @@ textarea.form-control {
 }
 
 /* ==========================================================================
+   Dynamic Careers Controls & Passcode-Protected HR Career Studio
+   ========================================================================== */
+.btn--sm {
+  min-height: 36px;
+  padding: 7px 14px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.btn--xs {
+  min-height: 30px;
+  padding: 4px 10px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.btn--danger-outline {
+  border: 1px solid #f0c2c2;
+  background-color: var(--surface-primary);
+  color: var(--color-error);
+}
+
+.btn--danger-outline:hover {
+  border-color: var(--color-error);
+  background-color: #fdf2f2;
+  color: var(--color-error);
+}
+
+.btn[hidden],
+.careers-manage-link[hidden],
+.careers-draft-banner[hidden],
+.career-auth-card[hidden],
+.career-studio[hidden] {
+  display: none !important;
+}
+
+.careers-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--gutter-md);
+}
+
+.careers-manage-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border: 1px solid var(--outline-light);
+  border-radius: var(--radius-full);
+  background-color: var(--surface-primary);
+  color: var(--on-surface-secondary);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    border-color var(--duration-state) var(--ease-standard),
+    background-color var(--duration-state) var(--ease-standard),
+    color var(--duration-state) var(--ease-standard);
+}
+
+.careers-manage-link svg {
+  width: 15px;
+  height: 15px;
+}
+
+.careers-manage-link:hover,
+.careers-manage-link:focus-visible {
+  border-color: var(--color-cobalt);
+  background-color: var(--color-primary-tint);
+  color: var(--color-cobalt-hover);
+}
+
+.careers-draft-banner {
+  margin-bottom: var(--gutter-lg);
+  padding: 14px 18px;
+  border: 1px solid rgba(252, 79, 7, 0.35);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-orange-tint);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gutter-md);
+}
+
+.careers-draft-banner__text {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--on-surface);
+}
+
+.careers-draft-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.careers-empty {
+  list-style: none;
+}
+
+.careers-empty__card {
+  padding: 28px;
+  border: 1px solid var(--outline-light);
+  border-radius: 16px;
+  background-color: var(--surface-primary);
+}
+
+.careers-admin-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--gutter-lg);
+}
+
+.career-auth-card {
+  max-width: 520px;
+  margin-inline: auto;
+  padding: 28px;
+  border: 1px solid var(--outline-light);
+  border-radius: 16px;
+  background-color: var(--surface-primary);
+  box-shadow: 0 12px 30px -18px rgba(20, 23, 32, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-md);
+}
+
+.career-auth-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: var(--color-primary-tint);
+  color: var(--color-cobalt);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.career-auth-card__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.career-pass-wrap {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.career-pass-wrap .form-control {
+  flex: 1 1 auto;
+}
+
+.career-studio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-lg);
+}
+
+.career-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary-tint);
+  color: var(--color-cobalt);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.career-studio__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gutter-lg);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .career-studio__grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  }
+}
+
+.career-panel {
+  padding: 22px;
+  border: 1px solid var(--outline-light);
+  border-radius: 16px;
+  background-color: var(--surface-primary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-md);
+}
+
+.career-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gutter-sm);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--outline-light);
+}
+
+.career-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--on-surface-secondary);
+  cursor: pointer;
+}
+
+.career-checkbox input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-cobalt);
+}
+
+.career-textarea--short {
+  min-height: 84px;
+}
+
+.career-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.career-queue {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.career-queue-item {
+  padding: 12px 14px;
+  border: 1px solid var(--outline-light);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-alt);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .career-queue-item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.career-queue-item__info {
+  min-width: 0;
+}
+
+.career-queue-item__title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  color: var(--on-surface);
+}
+
+.career-queue-item__meta {
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--on-surface-muted);
+}
+
+.career-queue-item__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.career-preview-timeline {
+  margin-top: 4px;
+}
+
+/* ==========================================================================
    Reusable Service Page Hero & Interactive 3D Stage
    ========================================================================== */
 .service-hero {

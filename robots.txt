@@ -1,8 +1,9 @@
 User-agent: *
 Allow: /
 
-# Disallow utility scripts from indexing if exposed
+# Disallow utility scripts and admin views from indexing
 Disallow: /scripts/
+Disallow: /careers/admin/
 
 Sitemap: https://www.shoonyansh.com/sitemap.xml
 
