@@ -238,6 +238,12 @@
   }
 }
 
+@media (min-width: 1024px) {
+  .brand-link {
+    max-width: none;
+  }
+}
+
 .footer-brand-plaque {
   display: inline-flex;
   align-items: center;
@@ -776,12 +782,12 @@
   }
 }
 
-.header-cta {
+.header-actions .header-cta {
   display: none;
 }
 
-@media (min-width: 640px) {
-  .header-cta {
+@media (min-width: 1024px) {
+  .header-actions .header-cta {
     display: inline-flex;
   }
 }
@@ -946,12 +952,6 @@
 .mobile-drawer__cta {
   margin-top: var(--gutter-md);
   width: 100%;
-}
-
-@media (min-width: 640px) {
-  .mobile-drawer__cta {
-    display: none;
-  }
 }
 
 /* --------------------------------------------------------------------------
