@@ -27,7 +27,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600&amp;family=Manrope:wght@600;700&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600&amp;family=Libre+Franklin:wght@500;600;700&amp;family=Source+Sans+3:wght@400;600&amp;display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/base.css">
@@ -213,43 +213,93 @@
 
       <section class="section section--alt" aria-labelledby="articles-heading">
         <div class="container">
-          <h2 id="articles-heading" class="sr-only">Published Engineering Articles</h2>
-          <div class="grid-3">
-            <article class="card-interactive">
-              <div class="stack-md">
-                <div class="media-frame"><img src="../assets/images/iiot-smart-factory-floor.jpg" alt="Smart factory column with Industrial IoT edge gateway monitoring production" width="1200" height="896" fetchpriority="high" decoding="async"></div>
-                <div class="stack-xs">
-                  <span class="text-mono-sm text-deep-sky">EMBEDDED + IIOT &bull; 6 MIN READ</span>
-                  <h3 class="text-title-lg text-charcoal">Selecting Modbus RTU, CANopen, or MQTT for Industrial Edge Nodes</h3>
-                  <p class="text-body-md text-muted">Practical trade-offs across determinism, bus arbitration, cable lengths, and WAN resilience when bridging plant machines to the cloud.</p>
+          <div class="guides-shell guides-shell--page">
+            <div class="guides-page-head">
+              <div class="stack-xs">
+                <div class="guides-intro__badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v17H4.5A2.5 2.5 0 0 0 2 22V5.5z" />
+                    <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v17h6.5a2.5 2.5 0 0 1 2.5 2V5.5z" />
+                  </svg>
                 </div>
+                <h2 id="articles-heading" class="text-headline-lg text-carbon">Technical Guides</h2>
+                <p class="text-body-md text-muted measure">Explore our technical resources to help you build, innovate and stay ahead.</p>
               </div>
-              <a href="industrial-protocol-selection-modbus-can-mqtt/index.html" class="text-label-lg text-deep-sky">Read Technical Guide &rarr;</a>
-            </article>
+            </div>
 
-            <article class="card-interactive">
-              <div class="stack-md">
-                <div class="media-frame"><img src="../assets/images/industrial-hmi-plc-cabinet.jpg" alt="Industrial stainless steel control panel with PLC rack and touchscreen HMI" width="1200" height="896" loading="lazy" decoding="async"></div>
-                <div class="stack-xs">
-                  <span class="text-mono-sm text-deep-sky">AUTOMATION &bull; 5 MIN READ</span>
-                  <h3 class="text-title-lg text-charcoal">Modernizing Legacy PLC &amp; SCADA Cells Without Production Downtime</h3>
-                  <p class="text-body-md text-muted">How staged parallel testing, pre-wired terminal blocks, and rollback-safe cutovers de-risk brownfield automation upgrades.</p>
+            <div class="grid-3">
+              <a href="industrial-protocol-selection-modbus-can-mqtt/index.html" class="guide-card guide-card--cobalt">
+                <div class="guide-card__media-wrap">
+                  <div class="guide-card__media">
+                    <img src="../assets/images/iiot-smart-factory-floor.jpg" alt="Smart factory column with Industrial IoT edge gateway monitoring production" width="1200" height="896" fetchpriority="high" decoding="async">
+                  </div>
+                  <span class="guide-card__arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 12h14M13 5l7 7-7 7" />
+                    </svg>
+                  </span>
                 </div>
-              </div>
-              <a href="plc-scada-modernization-uptime/index.html" class="text-label-lg text-deep-sky">Read Technical Guide &rarr;</a>
-            </article>
+                <div class="guide-card__body">
+                  <span class="guide-card__cat"><span class="guide-card__dot" aria-hidden="true"></span><span>Embedded + IIoT</span></span>
+                  <h3 class="guide-card__title">Selecting Modbus RTU, CANopen, or MQTT for Industrial Edge Nodes</h3>
+                  <div class="guide-card__meta">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M12 7v5l3 2" />
+                    </svg>
+                    <span>6 min read</span>
+                  </div>
+                </div>
+              </a>
 
-            <article class="card-interactive">
-              <div class="stack-md">
-                <div class="media-frame"><img src="../assets/images/custom-microcontroller-pcb.jpg" alt="Custom deep blue microcontroller circuit board with screw terminals" width="1200" height="896" loading="lazy" decoding="async"></div>
-                <div class="stack-xs">
-                  <span class="text-mono-sm text-deep-sky">PCB HARDWARE &bull; 7 MIN READ</span>
-                  <h3 class="text-title-lg text-charcoal">EMI &amp; Surge-Resilient PCB Design for Industrial Control Cabinets</h3>
-                  <p class="text-body-md text-muted">Grounding partitioning, TVS surge clamping, and galvanic isolation strategies near high-power VFDs and inductive contactors.</p>
+              <a href="plc-scada-modernization-uptime/index.html" class="guide-card guide-card--violet">
+                <div class="guide-card__media-wrap">
+                  <div class="guide-card__media">
+                    <img src="../assets/images/industrial-hmi-plc-cabinet.jpg" alt="Industrial stainless steel control panel with PLC rack and touchscreen HMI" width="1200" height="896" loading="lazy" decoding="async">
+                  </div>
+                  <span class="guide-card__arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 12h14M13 5l7 7-7 7" />
+                    </svg>
+                  </span>
                 </div>
-              </div>
-              <a href="emi-emc-pcb-design-guidelines/index.html" class="text-label-lg text-deep-sky">Read Technical Guide &rarr;</a>
-            </article>
+                <div class="guide-card__body">
+                  <span class="guide-card__cat"><span class="guide-card__dot" aria-hidden="true"></span><span>Automation</span></span>
+                  <h3 class="guide-card__title">Modernizing Legacy PLC &amp; SCADA Cells Without Production Downtime</h3>
+                  <div class="guide-card__meta">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M12 7v5l3 2" />
+                    </svg>
+                    <span>5 min read</span>
+                  </div>
+                </div>
+              </a>
+
+              <a href="emi-emc-pcb-design-guidelines/index.html" class="guide-card guide-card--emerald">
+                <div class="guide-card__media-wrap">
+                  <div class="guide-card__media">
+                    <img src="../assets/images/custom-microcontroller-pcb.jpg" alt="Custom deep blue microcontroller circuit board with screw terminals" width="1200" height="896" loading="lazy" decoding="async">
+                  </div>
+                  <span class="guide-card__arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 12h14M13 5l7 7-7 7" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="guide-card__body">
+                  <span class="guide-card__cat"><span class="guide-card__dot" aria-hidden="true"></span><span>PCB Hardware</span></span>
+                  <h3 class="guide-card__title">EMI &amp; Surge-Resilient PCB Design for Industrial Control Cabinets</h3>
+                  <div class="guide-card__meta">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M12 7v5l3 2" />
+                    </svg>
+                    <span>7 min read</span>
+                  </div>
+                </div>
+              </a>
+            </div>
           </div>
         </div>
       </section>

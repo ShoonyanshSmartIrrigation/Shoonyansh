@@ -292,7 +292,7 @@
   /* SEO-Safe Progressive Scroll Reveal (only elements below initial fold) */
   if ("IntersectionObserver" in window && !prefersReducedMotion) {
     var revealTargets = document.querySelectorAll(
-      ".cap-carousel, .group-card, .journal-card, .mv-card, .value-card, .card-interactive, .check-item, .boxed-grid__item, .phase-row, .job-node, .about-collage"
+      ".cap-carousel, .guides-shell, .group-card, .journal-card, .mv-card, .value-card, .card-interactive, .check-item, .boxed-grid__item, .phase-row, .job-node, .about-collage"
     );
 
     var revealObserver = new IntersectionObserver(
@@ -984,6 +984,89 @@
       if (event.key === "Escape" && !card.hasAttribute("hidden")) {
         setPromoOpen(false, true);
       }
+    });
+  });
+
+  /* Technical Guides Carousel Dots & Responsive Slide Track */
+  var guideCarousels = document.querySelectorAll("[data-guides-carousel]");
+  guideCarousels.forEach(function (root) {
+    var track = root.querySelector("[data-guides-track]");
+    var dots = Array.prototype.slice.call(root.querySelectorAll("[data-guide-dot]"));
+    var cards = track ? Array.prototype.slice.call(track.querySelectorAll(".guide-card")) : [];
+    if (!track || !cards.length || !dots.length) return;
+
+    var activeIndex = 0;
+    var touchStartX = 0;
+
+    function getVisibleCount() {
+      if (window.innerWidth >= 1024) return 3;
+      if (window.innerWidth >= 640) return 2;
+      return 1;
+    }
+
+    function applyGuideSlide(nextIdx) {
+      var count = cards.length;
+      activeIndex = ((nextIdx % count) + count) % count;
+
+      var visible = getVisibleCount();
+      var maxStart = Math.max(0, count - visible);
+      var offsetIndex = Math.min(activeIndex, maxStart);
+
+      var cardWidth = cards[0].getBoundingClientRect().width;
+      var style = window.getComputedStyle(track);
+      var gap = parseFloat(style.columnGap || style.gap) || 18;
+      var shift = offsetIndex * (cardWidth + gap);
+
+      track.style.transform = "translate3d(" + (-shift) + "px, 0, 0)";
+
+      dots.forEach(function (dot, idx) {
+        var isCurrent = idx === activeIndex;
+        dot.classList.toggle("is-active", isCurrent);
+        dot.setAttribute("aria-selected", isCurrent ? "true" : "false");
+      });
+
+      cards.forEach(function (card, idx) {
+        card.classList.toggle("is-active-guide", activeIndex > maxStart && idx === activeIndex);
+      });
+    }
+
+    dots.forEach(function (dot, idx) {
+      dot.addEventListener("click", function () {
+        applyGuideSlide(idx);
+      });
+
+      dot.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          var nextRight = (idx + 1) % dots.length;
+          applyGuideSlide(nextRight);
+          dots[nextRight].focus();
+        } else if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          var nextLeft = (idx - 1 + dots.length) % dots.length;
+          applyGuideSlide(nextLeft);
+          dots[nextLeft].focus();
+        }
+      });
+    });
+
+    track.addEventListener("touchstart", function (event) {
+      if (event.touches && event.touches[0]) {
+        touchStartX = event.touches[0].clientX;
+      }
+    }, { passive: true });
+
+    track.addEventListener("touchend", function (event) {
+      if (!event.changedTouches || !event.changedTouches[0]) return;
+      var dx = event.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) {
+        applyGuideSlide(dx < 0 ? activeIndex + 1 : activeIndex - 1);
+      }
+    }, { passive: true });
+
+    applyGuideSlide(0);
+    window.addEventListener("resize", function () {
+      applyGuideSlide(activeIndex);
     });
   });
 })();
