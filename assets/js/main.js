@@ -19,7 +19,7 @@
 
   if (siteHeader && siteHeader.classList.contains("site-header--hero")) {
     var syncHeroHeader = function () {
-      if (window.scrollY > 24) {
+      if (window.scrollY > 2 || window.scrollY < 0) {
         siteHeader.classList.add("is-scrolled");
       } else {
         siteHeader.classList.remove("is-scrolled");
