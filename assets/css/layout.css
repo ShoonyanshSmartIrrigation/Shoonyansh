@@ -964,10 +964,10 @@
 }
 
 .footer-main {
-  padding-block: 40px;
+  padding-block: 36px 32px;
   display: grid;
-  grid-template-columns: 1fr;
-  row-gap: 28px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: 26px;
   column-gap: 20px;
 }
 
@@ -1131,11 +1131,14 @@ a.footer-contact__value:hover {
 }
 
 .footer-map__frame iframe {
-  position: relative;
+  position: absolute;
+  inset: 0;
   z-index: 1;
   display: block;
   width: 100%;
   height: 100%;
+  min-width: 100%;
+  min-height: 100%;
   border: 0;
   pointer-events: none;
 }
@@ -1330,4 +1333,87 @@ a.footer-contact__value:hover {
   color: var(--color-signal-orange);
   font-weight: 600;
   transition: color var(--duration-state) var(--ease-standard);
+}
+
+/* Mobile & Tablet Footer Responsive Polish */
+@media (max-width: 639px) {
+  .footer-brand,
+  .footer-contact,
+  .footer-map {
+    grid-column: 1 / -1;
+  }
+
+  .footer-brand__desc {
+    max-width: 100%;
+  }
+
+  .footer-social {
+    gap: 10px;
+  }
+
+  .footer-social__link {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+
+  .footer-social__link svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .footer-col__title {
+    margin-bottom: 10px;
+    font-size: 13.5px;
+  }
+
+  .footer-links {
+    gap: 9px;
+  }
+
+  .footer-links a {
+    display: inline-block;
+    padding-block: 2px;
+  }
+
+  .footer-map__frame {
+    height: 185px;
+  }
+
+  .footer-bottom__inner {
+    padding-block: 18px;
+    gap: 12px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-legal {
+    justify-content: center;
+    gap: 10px 18px;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .footer-brand {
+    grid-column: 1 / -1;
+    max-width: 560px;
+  }
+
+  .footer-contact {
+    grid-column: 1 / -1;
+  }
+
+  .footer-contact__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 24px;
+  }
+
+  .footer-contact__item:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .footer-map__frame {
+    height: 200px;
+  }
 }

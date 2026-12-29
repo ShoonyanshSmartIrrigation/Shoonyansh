@@ -47,7 +47,8 @@
   }
 
   if (menuToggle && mobileDrawer) {
-    menuToggle.addEventListener("click", function () {
+    menuToggle.addEventListener("click", function (event) {
+      event.stopPropagation();
       setMobileDrawerState(mobileDrawer.hasAttribute("hidden"));
     });
 
@@ -61,7 +62,8 @@
       var targetId = btn.getAttribute("aria-controls");
       var submenu = targetId ? document.getElementById(targetId) : null;
       if (!submenu) return;
-      btn.addEventListener("click", function () {
+      btn.addEventListener("click", function (event) {
+        event.stopPropagation();
         var willOpen = submenu.hasAttribute("hidden");
         if (willOpen) {
           submenu.removeAttribute("hidden");
@@ -77,7 +79,8 @@
       if (
         !mobileDrawer.hasAttribute("hidden") &&
         siteHeader &&
-        !siteHeader.contains(event.target)
+        !siteHeader.contains(event.target) &&
+        event.target.isConnected !== false
       ) {
         setMobileDrawerState(false);
       }
