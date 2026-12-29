@@ -126,15 +126,31 @@
   </script>
 </head>
 
-<body>
+<body class="page-home">
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <div class="page-shell" id="top">
-    <header class="site-header">
+    <header class="site-header site-header--hero">
       <div class="container header-bar">
-        <a href="index.html" class="brand-link" aria-label="Shoonyansh Home"><img
-            src="assets/images/shoonyansh-wordmark.png" alt="Shoonyansh" width="1024" height="182" class="brand-logo"
-            decoding="async"></a>
+        <a href="index.html" class="brand-link" aria-label="Shoonyansh Home">
+          <img src="assets/images/shoonyansh-wordmark.png" alt="Shoonyansh" width="1024" height="182"
+            class="brand-logo brand-logo--default" decoding="async">
+          <span class="brand-logo--inverse" aria-hidden="true">
+            <svg viewBox="0 0 210 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <text x="0" y="25" fill="#FFFFFF" font-family="'Libre Franklin', system-ui, sans-serif" font-weight="700" font-size="25" letter-spacing="0.4">SH</text>
+              <g transform="translate(36, 4) scale(0.84)">
+                <path d="M11 7.2H9.8C6.6 7.2 5 9.4 5 12.2V19.8C5 22.6 6.6 24.8 9.8 24.8H11" stroke="#FC6420" stroke-width="4" stroke-linecap="butt"/>
+                <path d="M21 7.2H22.2C25.4 7.2 27 9.4 27 12.2V19.8C27 22.6 25.4 24.8 22.2 24.8H21" stroke="#FC6420" stroke-width="4" stroke-linecap="butt"/>
+                <path d="M21 7.2C17.8 7.2 17.6 10.6 17.6 13.5V18.5C17.6 21.4 17.8 24.8 21 24.8" stroke="#FFFFFF" stroke-width="4" stroke-linecap="butt"/>
+                <path d="M11 7.2C14.2 7.2 14.4 10.6 14.4 13.5V18.5C14.4 21.4 14.2 24.8 11 24.8" stroke="#FFFFFF" stroke-width="4" stroke-linecap="butt"/>
+                <path d="M11 7.2C15 7.2 17.6 10.6 17.6 16C17.6 21.4 17.8 24.8 21 24.8" stroke="#063596" stroke-width="1.35" stroke-linecap="butt"/>
+                <path d="M21 7.2C17.8 7.2 17.6 9.5 16 11.4" stroke="#063596" stroke-width="1.35" stroke-linecap="butt"/>
+                <path d="M11 24.8C14.2 24.8 14.4 22.5 16 20.6" stroke="#063596" stroke-width="1.35" stroke-linecap="butt"/>
+              </g>
+              <text x="65" y="25" fill="#FFFFFF" font-family="'Libre Franklin', system-ui, sans-serif" font-weight="700" font-size="25" letter-spacing="0.4">NYANSH</text>
+            </svg>
+          </span>
+        </a>
 
         <nav class="primary-nav" aria-label="Primary Navigation">
           <a href="index.html" class="nav-link" aria-current="page">Home</a>
@@ -372,35 +388,69 @@
     <main id="main-content" class="page-main">
       <!-- Home Hero -->
       <section class="hero-home" aria-labelledby="hero-heading">
+        <div class="hero-home__backdrop" aria-hidden="true">
+          <div class="hero-home__stage">
+            <img src="assets/images/hero-web-mobile-iot-stage.jpg"
+              alt="Laptop showing cobalt and orange analytics dashboard and smartphone mobile app connected to a smart IoT cloud"
+              width="1200" height="896" class="hero-home__img" fetchpriority="high" decoding="async">
+          </div>
+
+          <span class="hero-nav-bg"></span>
+          <span class="hero-dots hero-dots--top"></span>
+
+          <svg class="hero-home__wedge" viewBox="0 0 1440 760" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="heroRoyalBlue" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#053394" />
+                <stop offset="55%" stop-color="#063BA3" />
+                <stop offset="100%" stop-color="#042670" />
+              </linearGradient>
+              <linearGradient id="heroStripeOrange" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FF965E" />
+                <stop offset="100%" stop-color="#FC5B16" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M0,0 L465,0 L718,348 Q758,402 732,464 L616,760 L0,760 Z"
+              fill="url(#heroRoyalBlue)" />
+            <path
+              d="M732,464 L616,760 L632,760 L744,470 Q748,458 742,448 L732,464 Z"
+              fill="url(#heroStripeOrange)" />
+          </svg>
+        </div>
+
         <div class="container hero-home__container">
           <div class="hero-home__content">
-            <div class="eyebrow">
-              <span class="eyebrow__rule" aria-hidden="true"></span>
-              <span class="text-label-sm text-charcoal">Software &bull; Mobile &bull; IoT &bull; Automation</span>
+            <div class="mobile-hero-eyebrow mobile-only-home">
+              <span class="mobile-hero-eyebrow__rule" aria-hidden="true"></span>
+              <span>Software &bull; Mobile &bull; IoT &bull; Automation</span>
             </div>
 
             <h1 id="hero-heading" class="hero-home__title">
-              Web &amp; Mobile Application Development with <span class="hero-highlight">IoT</span> <span
-                class="hero-underline-wrap">Integration<svg class="hero-brush" viewBox="0 0 180 14" fill="none"
-                  aria-hidden="true">
-                  <path d="M3 10.5C48 3.5 118 2.5 177 7.5" stroke="#FC4F07" stroke-width="4" stroke-linecap="round" />
-                </svg></span>
+              Web &amp; Mobile<br>
+              Application Development<br>
+              with <span class="hero-highlight">IoT</span> Integration
             </h1>
 
-            <p class="text-body-lg text-muted measure">
+            <p class="hero-home__desc">
               We design and develop scalable web and mobile applications, and deliver end-to-end IoT solutions to
               connect devices, data, and people for smarter and more efficient operations.
             </p>
 
-            <div class="cluster">
-              <a href="contact/index.html" class="btn btn--primary">
+            <p class="mobile-hero-desc mobile-only-home">
+              We design and develop scalable web and mobile applications, and deliver end-to-end IoT solutions to
+              connect devices, data, and people.
+            </p>
+
+            <div class="hero-home__actions">
+              <a href="contact/index.html" class="btn btn--hero-orange">
                 <span>Discuss Your Project</span>
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14M13 5l7 7-7 7" />
                 </svg>
               </a>
-              <a href="services/index.html" class="btn btn--secondary">
+              <a href="services/index.html" class="btn btn--hero-outline">
                 <span>Our Services</span>
               </a>
             </div>
@@ -408,30 +458,32 @@
             <div class="hero-pillars" aria-label="Core solution shortcuts">
               <a href="services/web-mobile-apps/index.html#web" class="hero-pillar">
                 <span class="hero-pillar__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="3" y="4" width="18" height="12" rx="2" />
-                    <path d="M2 20h20M10 10l-2 2 2 2M14 10l2 2-2 2" />
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="2.5" y="4" width="19" height="13" rx="2" />
+                    <path d="M7 21h10M12 17v4M9.5 10l-2 2 2 2M14.5 10l2 2-2 2" />
                   </svg>
                 </span>
-                <span class="hero-pillar__label">Web Development</span>
+                <span class="hero-pillar__label">Web<br>Development</span>
               </a>
 
               <a href="services/web-mobile-apps/index.html#mobile" class="hero-pillar">
                 <span class="hero-pillar__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="7" y="2" width="10" height="20" rx="2" />
-                    <path d="M11 18h2" />
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="6.5" y="2.5" width="11" height="19" rx="2.2" />
+                    <path d="M10.5 18.2h3M10 6h4" />
                   </svg>
                 </span>
-                <span class="hero-pillar__label">Mobile App Development</span>
+                <span class="hero-pillar__label">Mobile App<br>Development</span>
               </a>
 
               <a href="services/iot-solutions/index.html" class="hero-pillar">
                 <span class="hero-pillar__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="2" />
-                    <path
-                      d="M8.5 8.5a5 5 0 000 7M15.5 8.5a5 5 0 010 7M5.5 5.5a9 9 0 000 13M18.5 5.5a9 9 0 010 13M10 20l2-6 2 6" />
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <circle cx="12" cy="11" r="1.8" />
+                    <path d="M8.5 14.5a5 5 0 010-7M15.5 7.5a5 5 0 010 7M5.5 17a8.8 8.8 0 010-12M18.5 5a8.8 8.8 0 010 12M9.5 21l2.5-8 2.5 8" />
                   </svg>
                 </span>
                 <span class="hero-pillar__label">IoT Solutions</span>
@@ -440,34 +492,167 @@
           </div>
         </div>
 
-        <div class="hero-home__stage">
-          <span class="hero-dots hero-dots--top" aria-hidden="true"></span>
-          <span class="hero-dots hero-dots--bottom" aria-hidden="true"></span>
-
-          <svg class="hero-home__curve" viewBox="0 0 160 600" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="heroCurveOrange" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#FC4F07" />
-                <stop offset="100%" stop-color="#FF7833" />
-              </linearGradient>
-            </defs>
-            <path d="M0,0 L125,0 C55,155 40,360 88,600 L0,600 Z" fill="#FFFFFF" />
-            <path d="M125,0 L158,0 C82,155 56,360 96,600 L88,600 C40,360 55,155 125,0 Z" fill="url(#heroCurveOrange)" />
-          </svg>
-
+        <div class="hero-home__mobile-stage">
           <img src="assets/images/hero-web-mobile-iot-stage.jpg"
             alt="Laptop showing cobalt and orange analytics dashboard and smartphone mobile app connected to a smart IoT cloud"
-            width="1200" height="896" class="hero-home__img" fetchpriority="high" decoding="async">
-
-          <svg class="hero-home__corner-wave" viewBox="0 0 240 110" preserveAspectRatio="none" aria-hidden="true">
+            width="1200" height="896" class="hero-home__mobile-img" decoding="async">
+          <span class="mobile-hero-tint mobile-only-home" aria-hidden="true"></span>
+          <svg class="mobile-hero-wedge mobile-only-home" viewBox="0 0 430 340" preserveAspectRatio="none"
+            aria-hidden="true">
             <defs>
-              <linearGradient id="heroCornerOrange" x1="0" y1="1" x2="1" y2="0">
-                <stop offset="0%" stop-color="#FF8847" />
-                <stop offset="100%" stop-color="#FC4F07" />
+              <linearGradient id="mobileHeroNavy" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#02246C" />
+                <stop offset="65%" stop-color="#032C80" />
+                <stop offset="100%" stop-color="#021E5A" />
+              </linearGradient>
+              <linearGradient id="mobileHeroFacet" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0747B8" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="#03318F" stop-opacity="0.2" />
+              </linearGradient>
+              <linearGradient id="mobileHeroOrange" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FF832E" />
+                <stop offset="100%" stop-color="#FC5310" />
               </linearGradient>
             </defs>
-            <path d="M40,110 C115,88 182,54 240,0 L240,110 Z" fill="url(#heroCornerOrange)" />
+            <!-- Tapered signal-orange accent wedge tucked cleanly behind the navy curve -->
+            <path d="M258,0 L280,0 C246,66 226,120 214,174 L208,174 C216,120 232,66 258,0 Z" fill="url(#mobileHeroOrange)" />
+            <!-- Main deep royal navy shape: smooth concave curve scooping left in the middle -->
+            <path d="M0,0 L264,0 C236,74 214,132 214,186 C214,236 226,288 242,340 L0,340 Z" fill="url(#mobileHeroNavy)" />
+            <!-- Subtle layered translucent blue curved facet hugging the inner edge -->
+            <path d="M236,0 L264,0 C236,74 214,132 214,186 C214,236 226,288 242,340 L216,340 C200,288 190,236 190,186 C190,132 210,74 236,0 Z" fill="url(#mobileHeroFacet)" />
           </svg>
+          <svg class="mobile-hero-wave mobile-only-home" viewBox="0 0 430 44" preserveAspectRatio="none"
+            aria-hidden="true">
+            <path d="M0,26 C58,10 120,10 198,26 C268,40 354,32 430,18 L430,44 L0,44 Z" fill="#F3F7FD" />
+          </svg>
+        </div>
+      </section>
+
+      <!-- Mobile-only Showcase Band (matches mobile layout mockup; hidden on desktop >= 1024px) -->
+      <section class="mobile-showcase mobile-only-home" aria-label="Mobile quick capabilities and highlights">
+        <div class="mobile-cards-grid">
+          <a href="services/web-mobile-apps/index.html#web" class="mobile-cap-card">
+            <span class="mobile-cap-card__icon mobile-cap-card__icon--orange" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="2.5" y="4" width="19" height="16" rx="2.5" />
+                <path d="M9 10l-2.5 2.5L9 15M15 10l2.5 2.5L15 15M13 9l-2 7" />
+              </svg>
+            </span>
+            <span class="mobile-cap-card__body">
+              <strong class="mobile-cap-card__title">Web Development</strong>
+              <span class="mobile-cap-card__sub">Modern &amp; Scalable Websites</span>
+            </span>
+          </a>
+
+          <a href="services/web-mobile-apps/index.html#mobile" class="mobile-cap-card">
+            <span class="mobile-cap-card__icon mobile-cap-card__icon--blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="6.5" y="2.5" width="11" height="19" rx="2.2" />
+                <path d="M10.5 18.2h3" />
+              </svg>
+            </span>
+            <span class="mobile-cap-card__body">
+              <strong class="mobile-cap-card__title">Mobile App Development</strong>
+              <span class="mobile-cap-card__sub">Powerful Mobile Experiences</span>
+            </span>
+          </a>
+
+          <a href="services/iot-solutions/index.html" class="mobile-cap-card">
+            <span class="mobile-cap-card__icon mobile-cap-card__icon--orange" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="12" cy="11" r="1.7" />
+                <path d="M8.5 14.5a5 5 0 010-7M15.5 7.5a5 5 0 010 7M5.5 17a8.8 8.8 0 010-12M18.5 5a8.8 8.8 0 010 12M10 21l2-8 2 8" />
+              </svg>
+            </span>
+            <span class="mobile-cap-card__body">
+              <strong class="mobile-cap-card__title">IoT Solutions</strong>
+              <span class="mobile-cap-card__sub">Smart Connected Solutions</span>
+            </span>
+          </a>
+
+          <a href="services/industrial-automation/index.html" class="mobile-cap-card">
+            <span class="mobile-cap-card__icon mobile-cap-card__icon--blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3.2" />
+                <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 110 4h-.09c-.74 0-1.25.4-1.51 1z" />
+              </svg>
+            </span>
+            <span class="mobile-cap-card__body">
+              <strong class="mobile-cap-card__title">Automation</strong>
+              <span class="mobile-cap-card__sub">Innovative Automation Solutions</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="mobile-stats-band-wrap">
+          <div class="mobile-stats-band">
+            <div class="mobile-stat-item">
+              <span class="mobile-stat-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M16 11a3 3 0 100-6 3 3 0 000 6zM8 11a3 3 0 100-6 3 3 0 000 6zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45v2h7v-2c0-2.66-5.33-4-8-4z" />
+                </svg>
+              </span>
+              <span class="mobile-stat-item__value">100+</span>
+              <span class="mobile-stat-item__label">Happy Clients</span>
+            </div>
+
+            <div class="mobile-stat-item">
+              <span class="mobile-stat-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M14.5 3.5c-2.6.2-5.1 1.6-6.9 3.7L5.1 7.1a1 1 0 00-.9.5l-1.9 3.3a.8.8 0 00.7 1.2l3.3-.2 2.4 2.4-.2 3.3a.8.8 0 001.2.7l3.3-1.9a1 1 0 00.5-.9l-.1-2.5c2.1-1.8 3.5-4.3 3.7-6.9a.8.8 0 00-.9-.9h-.2l-1.5-.7zm-1.1 5.6a1.5 1.5 0 112.1 2.1 1.5 1.5 0 01-2.1-2.1zM4.6 15.8c-1.1 1.1-1.6 3.7-1.6 4.7 1 0 3.6-.5 4.7-1.6.9-.9.9-2.2 0-3.1-.9-.9-2.2-.9-3.1 0z" />
+                </svg>
+              </span>
+              <span class="mobile-stat-item__value">250+</span>
+              <span class="mobile-stat-item__label">Projects Delivered</span>
+            </div>
+
+            <div class="mobile-stat-item">
+              <span class="mobile-stat-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                  <path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5z" />
+                </svg>
+              </span>
+              <span class="mobile-stat-item__value">5.0</span>
+              <span class="mobile-stat-item__label">Client Rating</span>
+            </div>
+          </div>
+          <svg class="mobile-stats-wave" viewBox="0 0 430 22" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,12 C110,2 280,18 430,8 L430,22 L0,22 Z" fill="#F6FAFF" />
+          </svg>
+        </div>
+
+        <div class="mobile-cta-band">
+          <svg class="mobile-cta-band__art" viewBox="0 0 430 160" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="mobileCtaOrange" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FF7F24" />
+                <stop offset="100%" stop-color="#FC510D" />
+              </linearGradient>
+              <linearGradient id="mobileCtaNavy" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#073BA3" />
+                <stop offset="100%" stop-color="#03215F" />
+              </linearGradient>
+            </defs>
+            <!-- Left orange diagonal ribbon + small dark bottom-left bevel -->
+            <path d="M0,52 L116,160 L72,160 L0,92 Z" fill="url(#mobileCtaOrange)" />
+            <path d="M0,136 L26,160 L0,160 Z" fill="#03246A" />
+            <!-- Right layered slate-blue bevel + deep royal blue corner -->
+            <path d="M430,44 Q388,108 320,160 L430,160 Z" fill="#E3EDF9" />
+            <path d="M430,66 Q396,120 344,160 L430,160 Z" fill="url(#mobileCtaNavy)" />
+          </svg>
+          <h2 class="mobile-cta-band__title">Let&rsquo;s Build <span>Smarter</span> Together</h2>
+          <p class="mobile-cta-band__sub">Turn your ideas into innovative digital solutions.</p>
+          <a href="contact/index.html" class="btn btn--hero-orange mobile-cta-band__btn">
+            <span>Contact Us</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </a>
         </div>
       </section>
 

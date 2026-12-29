@@ -17,6 +17,18 @@
   var menuToggle = document.getElementById("mobile-menu-toggle");
   var mobileDrawer = document.getElementById("mobile-nav-drawer");
 
+  if (siteHeader && siteHeader.classList.contains("site-header--hero")) {
+    var syncHeroHeader = function () {
+      if (window.scrollY > 24) {
+        siteHeader.classList.add("is-scrolled");
+      } else {
+        siteHeader.classList.remove("is-scrolled");
+      }
+    };
+    syncHeroHeader();
+    window.addEventListener("scroll", syncHeroHeader, { passive: true });
+  }
+
   function setMobileDrawerState(open) {
     if (!menuToggle || !mobileDrawer) return;
     if (open) {
@@ -219,26 +231,26 @@
       var endpoint = isFormspree ? customAction : "https://api.web3forms.com/submit";
       var payload = isFormspree
         ? {
-            fullName: fullName,
-            company: company,
-            email: email,
-            service: service,
-            brief: brief,
-            _replyto: email,
-            _subject: "New Engineering Inquiry from " + fullName
-          }
+          fullName: fullName,
+          company: company,
+          email: email,
+          service: service,
+          brief: brief,
+          _replyto: email,
+          _subject: "New Engineering Inquiry from " + fullName
+        }
         : {
-            access_key: accessKey,
-            subject: ((contactForm.querySelector('input[name="subject"]') || {}).value || "New Engineering Inquiry — Shoonyansh"),
-            from_name: ((contactForm.querySelector('input[name="from_name"]') || {}).value || "Shoonyansh Website"),
-            replyto: email,
-            name: fullName,
-            company: company,
-            email: email,
-            service: service,
-            message: brief,
-            botcheck: botcheck
-          };
+          access_key: accessKey,
+          subject: ((contactForm.querySelector('input[name="subject"]') || {}).value || "New Engineering Inquiry — Shoonyansh"),
+          from_name: ((contactForm.querySelector('input[name="from_name"]') || {}).value || "Shoonyansh Website"),
+          replyto: email,
+          name: fullName,
+          company: company,
+          email: email,
+          service: service,
+          message: brief,
+          botcheck: botcheck
+        };
 
       if (submitButton) submitButton.disabled = true;
       if (submitLabel) submitLabel.textContent = "Sending Inquiry...";
