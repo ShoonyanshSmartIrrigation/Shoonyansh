@@ -1101,4 +1101,49 @@
 
     track.setAttribute("data-marquee-ready", "true");
   });
+
+  /* Footer Google Maps Embed — sync pixel dimensions & repaint cleanly on resize */
+  document.querySelectorAll(".footer-map__frame").forEach(function (frame) {
+    var iframe = frame.querySelector("iframe");
+    if (!iframe) return;
+
+    var lastWidth = 0;
+    var resizeTimer = null;
+
+    function syncMapSize(forceReload) {
+      var rect = frame.getBoundingClientRect();
+      var w = Math.round(rect.width);
+      var h = Math.round(rect.height);
+      if (w <= 0 || h <= 0) return;
+
+      iframe.setAttribute("width", String(w));
+      iframe.setAttribute("height", String(h));
+      iframe.style.width = "100%";
+      iframe.style.height = "100%";
+
+      if (forceReload && lastWidth > 0 && Math.abs(w - lastWidth) > 40) {
+        var currentSrc = iframe.getAttribute("src");
+        if (currentSrc) {
+          iframe.setAttribute("src", currentSrc);
+        }
+      }
+      lastWidth = w;
+    }
+
+    iframe.addEventListener("load", function () {
+      frame.classList.add("is-loaded");
+    });
+
+    syncMapSize(false);
+    window.addEventListener("load", function () {
+      syncMapSize(false);
+    });
+
+    window.addEventListener("resize", function () {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(function () {
+        syncMapSize(true);
+      }, 220);
+    });
+  });
 })();
