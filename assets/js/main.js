@@ -1084,4 +1084,21 @@
       applyGuideSlide(activeIndex);
     });
   });
+
+  /* Client Testimonials Continuous Infinite Marquee */
+  document.querySelectorAll("[data-testimonials-slider]").forEach(function (slider) {
+    var track = slider.querySelector("[data-testimonials-track]");
+    if (!track || track.getAttribute("data-marquee-ready") === "true") return;
+
+    var originals = Array.prototype.slice.call(track.querySelectorAll(".testimonial-card"));
+    if (!originals.length) return;
+
+    originals.forEach(function (card) {
+      var clone = card.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      track.appendChild(clone);
+    });
+
+    track.setAttribute("data-marquee-ready", "true");
+  });
 })();

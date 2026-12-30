@@ -130,7 +130,7 @@
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <div class="page-shell" id="top">
-    <header class="site-header site-header--hero">
+    <header class="site-header">
       <div class="container header-bar">
         <a href="index.html" class="brand-link" aria-label="Shoonyansh Home">
           <img src="assets/images/shoonyansh-wordmark.png" alt="Shoonyansh" width="1024" height="182"
@@ -141,6 +141,7 @@
 
         <nav class="primary-nav" aria-label="Primary Navigation">
           <a href="index.html" class="nav-link" aria-current="page">Home</a>
+          <a href="about/index.html" class="nav-link">About Us</a>
 
           <div class="nav-item nav-item--mega" data-dropdown>
             <button type="button" class="nav-trigger" aria-expanded="false" aria-haspopup="true">
@@ -260,12 +261,20 @@
                         </svg>
                       </a>
                       <a href="services/ai-solutions/index.html" class="mega-item">
-                        <span class="mega-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z"/><path d="M5 3l.6 1.4L7 5l-1.4.6L5 7l-.6-1.4L3 5l1.4-.6L5 3z"/></svg></span>
+                        <span class="mega-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+                            <path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z" />
+                            <path d="M5 3l.6 1.4L7 5l-1.4.6L5 7l-.6-1.4L3 5l1.4-.6L5 3z" />
+                          </svg></span>
                         <span class="mega-item__body">
                           <span class="mega-item__title">AI Solutions</span>
                           <span class="mega-item__desc">Machine learning, vision &amp; automation</span>
                         </span>
-                        <svg class="mega-item__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                        <svg class="mega-item__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M5 12h14M13 5l7 7-7 7" />
+                        </svg>
                       </a>
                       <a href="services/web-mobile-apps/index.html" class="mega-item">
                         <span class="mega-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
@@ -383,144 +392,140 @@
 
     <main id="main-content" class="page-main">
       <!-- Home Hero -->
-      <section class="hero-home" aria-labelledby="hero-heading">
-        <div class="hero-home__backdrop" aria-hidden="true">
-          <div class="hero-home__stage">
-            <img src="assets/images/hero-web-mobile-iot-stage.jpg"
-              alt="Laptop showing cobalt and orange analytics dashboard and smartphone mobile app connected to a smart IoT cloud"
-              width="1200" height="896" class="hero-home__img" fetchpriority="high" decoding="async">
-          </div>
+      <section class="hero-impact" aria-labelledby="hero-heading">
+        <div class="container hero-impact__inner">
+          <div class="hero-impact__content">
+            <span class="hero-impact__pill">Build &bull; Innovate &bull; Grow</span>
 
-          <span class="hero-nav-bg"></span>
-          <span class="hero-dots hero-dots--top"></span>
-
-          <svg class="hero-home__wedge" viewBox="0 0 1440 760" preserveAspectRatio="none">
-            <defs>
-              <linearGradient id="heroRoyalBlue" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#053394" />
-                <stop offset="55%" stop-color="#063BA3" />
-                <stop offset="100%" stop-color="#042670" />
-              </linearGradient>
-              <linearGradient id="heroStripeOrange" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#FF965E" />
-                <stop offset="100%" stop-color="#FC5B16" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M0,0 L465,0 L718,348 Q758,402 732,464 L616,760 L0,760 Z"
-              fill="url(#heroRoyalBlue)" />
-            <path
-              d="M732,464 L616,760 L632,760 L744,470 Q748,458 742,448 L732,464 Z"
-              fill="url(#heroStripeOrange)" />
-          </svg>
-        </div>
-
-        <div class="container hero-home__container">
-          <div class="hero-home__content">
-            <div class="mobile-hero-eyebrow mobile-only-home">
-              <span class="mobile-hero-eyebrow__rule" aria-hidden="true"></span>
-              <span>Software &bull; Mobile &bull; IoT &bull; Automation</span>
-            </div>
-
-            <h1 id="hero-heading" class="hero-home__title">
+            <h1 id="hero-heading" class="hero-impact__title">
               Web &amp; Mobile<br>
               Application Development<br>
-              with <span class="hero-highlight">IoT</span> Integration
+              with <span class="hero-impact__accent hero-impact__accent--inline">IoT Integration</span>
             </h1>
 
-            <p class="hero-home__desc">
+            <p class="hero-impact__desc">
               We design and develop scalable web and mobile applications, and deliver end-to-end IoT solutions to
               connect devices, data, and people for smarter and more efficient operations.
             </p>
 
-            <p class="mobile-hero-desc mobile-only-home">
-              We design and develop scalable web and mobile applications, and deliver end-to-end IoT solutions to
-              connect devices, data, and people.
-            </p>
-
-            <div class="hero-home__actions">
-              <a href="contact/index.html" class="btn btn--hero-orange">
-                <span>Discuss Your Project</span>
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <div class="hero-impact__actions">
+              <a href="services/index.html" class="hero-btn hero-btn--primary">
+                <span>Explore Services</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14M13 5l7 7-7 7" />
                 </svg>
               </a>
-              <a href="services/index.html" class="btn btn--hero-outline">
-                <span>Our Services</span>
+              <a href="about/index.html" class="hero-btn hero-btn--secondary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9.5" />
+                  <polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none" />
+                </svg>
+                <span>Learn More</span>
               </a>
             </div>
+          </div>
 
-            <div class="hero-pillars" aria-label="Core solution shortcuts">
-              <a href="services/web-mobile-apps/index.html#web" class="hero-pillar">
-                <span class="hero-pillar__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+          <div class="hero-impact__visual">
+            <div class="hero-impact__globe-wrap">
+              <span class="hero-orbit hero-orbit--orange" aria-hidden="true"></span>
+              <span class="hero-orbit hero-orbit--blue" aria-hidden="true"></span>
+              <img src="assets/images/hero-globe-orbit.jpg"
+                alt="Digital dot-matrix globe encircled by signal-orange and cobalt-blue orbital rings" width="1200"
+                height="896" class="hero-impact__globe" fetchpriority="high" decoding="async">
+            </div>
+
+            <div class="hero-float-cards" aria-label="Core capability highlights">
+              <a href="services/ai-solutions/index.html" class="hero-float-card hero-float-card--ai">
+                <span class="hero-float-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                     stroke-linejoin="round">
-                    <rect x="2.5" y="4" width="19" height="13" rx="2" />
-                    <path d="M7 21h10M12 17v4M9.5 10l-2 2 2 2M14.5 10l2 2-2 2" />
+                    <path
+                      d="M9.5 4a3.5 3.5 0 00-3.2 4.9A3.5 3.5 0 005 14a3.5 3.5 0 002.6 3.4A3.5 3.5 0 0012 20V4.5A3.5 3.5 0 009.5 4z" />
+                    <path d="M14.5 4a3.5 3.5 0 013.2 4.9A3.5 3.5 0 0119 14a3.5 3.5 0 01-2.6 3.4A3.5 3.5 0 0112 20" />
+                    <path d="M9 9h.01M15 9h.01M9 14h.01M15 14h.01" />
                   </svg>
                 </span>
-                <span class="hero-pillar__label">Web<br>Development</span>
+                <span class="hero-float-card__text">
+                  <span class="hero-float-card__title">AI &amp;</span>
+                  <span class="hero-float-card__sub">Machine Learning</span>
+                </span>
               </a>
 
-              <a href="services/web-mobile-apps/index.html#mobile" class="hero-pillar">
-                <span class="hero-pillar__icon" aria-hidden="true">
+              <a href="services/iot-solutions/index.html" class="hero-float-card hero-float-card--iot">
+                <span class="hero-float-card__icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M5 12.55a11 11 0 0114.08 0" />
+                    <path d="M1.42 9a16 16 0 0121.16 0" />
+                    <path d="M8.53 16.11a6 6 0 016.95 0" />
+                    <circle cx="12" cy="19.5" r="1" fill="currentColor" />
+                  </svg>
+                </span>
+                <span class="hero-float-card__text">
+                  <span class="hero-float-card__title">IoT</span>
+                  <span class="hero-float-card__sub">Solutions</span>
+                </span>
+              </a>
+
+              <a href="services/embedded-systems/index.html" class="hero-float-card hero-float-card--embedded">
+                <span class="hero-float-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="7" y="7" width="10" height="10" rx="1.5" />
+                    <rect x="10" y="10" width="4" height="4" rx="0.5" />
+                    <path d="M9 4v3M12 4v3M15 4v3M9 17v3M12 17v3M15 17v3M4 9h3M4 12h3M4 15h3M17 9h3M17 12h3M17 15h3" />
+                  </svg>
+                </span>
+                <span class="hero-float-card__text">
+                  <span class="hero-float-card__title">Embedded</span>
+                  <span class="hero-float-card__sub">Systems</span>
+                </span>
+              </a>
+
+              <a href="services/web-mobile-apps/index.html" class="hero-float-card hero-float-card--web">
+                <span class="hero-float-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="2.5" y="4" width="19" height="13" rx="2" />
+                    <path d="M8 21h8M12 17v4M9.5 9l-2 2 2 2M14.5 9l2 2-2 2" />
+                  </svg>
+                </span>
+                <span class="hero-float-card__text">
+                  <span class="hero-float-card__title">Web</span>
+                  <span class="hero-float-card__sub">Development</span>
+                </span>
+              </a>
+
+              <a href="services/web-mobile-apps/index.html" class="hero-float-card hero-float-card--mobile">
+                <span class="hero-float-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                     stroke-linejoin="round">
                     <rect x="6.5" y="2.5" width="11" height="19" rx="2.2" />
                     <path d="M10.5 18.2h3M10 6h4" />
                   </svg>
                 </span>
-                <span class="hero-pillar__label">Mobile App<br>Development</span>
+                <span class="hero-float-card__text">
+                  <span class="hero-float-card__title">Mobile</span>
+                  <span class="hero-float-card__sub">Applications</span>
+                </span>
               </a>
 
-              <a href="services/iot-solutions/index.html" class="hero-pillar">
-                <span class="hero-pillar__icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+              <a href="services/web-mobile-apps/index.html" class="hero-float-card hero-float-card--cloud">
+                <span class="hero-float-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                     stroke-linejoin="round">
-                    <circle cx="12" cy="11" r="1.8" />
-                    <path d="M8.5 14.5a5 5 0 010-7M15.5 7.5a5 5 0 010 7M5.5 17a8.8 8.8 0 010-12M18.5 5a8.8 8.8 0 010 12M9.5 21l2.5-8 2.5 8" />
+                    <path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z" />
                   </svg>
                 </span>
-                <span class="hero-pillar__label">IoT Solutions</span>
+                <span class="hero-float-card__text">
+                  <span class="hero-float-card__title">Cloud</span>
+                  <span class="hero-float-card__sub">Solutions</span>
+                </span>
               </a>
             </div>
           </div>
-        </div>
-
-        <div class="hero-home__mobile-stage">
-          <img src="assets/images/hero-web-mobile-iot-stage.jpg"
-            alt="Laptop showing cobalt and orange analytics dashboard and smartphone mobile app connected to a smart IoT cloud"
-            width="1200" height="896" class="hero-home__mobile-img" decoding="async">
-          <span class="mobile-hero-tint mobile-only-home" aria-hidden="true"></span>
-          <svg class="mobile-hero-wedge mobile-only-home" viewBox="0 0 430 340" preserveAspectRatio="none"
-            aria-hidden="true">
-            <defs>
-              <linearGradient id="mobileHeroNavy" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#02246C" />
-                <stop offset="65%" stop-color="#032C80" />
-                <stop offset="100%" stop-color="#021E5A" />
-              </linearGradient>
-              <linearGradient id="mobileHeroFacet" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#0747B8" stop-opacity="0.55" />
-                <stop offset="100%" stop-color="#03318F" stop-opacity="0.2" />
-              </linearGradient>
-              <linearGradient id="mobileHeroOrange" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#FF832E" />
-                <stop offset="100%" stop-color="#FC5310" />
-              </linearGradient>
-            </defs>
-            <!-- Tapered signal-orange accent wedge tucked cleanly behind the navy curve -->
-            <path d="M258,0 L280,0 C246,66 226,120 214,174 L208,174 C216,120 232,66 258,0 Z" fill="url(#mobileHeroOrange)" />
-            <!-- Main deep royal navy shape: smooth concave curve scooping left in the middle -->
-            <path d="M0,0 L264,0 C236,74 214,132 214,186 C214,236 226,288 242,340 L0,340 Z" fill="url(#mobileHeroNavy)" />
-            <!-- Subtle layered translucent blue curved facet hugging the inner edge -->
-            <path d="M236,0 L264,0 C236,74 214,132 214,186 C214,236 226,288 242,340 L216,340 C200,288 190,236 190,186 C190,132 210,74 236,0 Z" fill="url(#mobileHeroFacet)" />
-          </svg>
-          <svg class="mobile-hero-wave mobile-only-home" viewBox="0 0 430 44" preserveAspectRatio="none"
-            aria-hidden="true">
-            <path d="M0,26 C58,10 120,10 198,26 C268,40 354,32 430,18 L430,44 L0,44 Z" fill="#F3F7FD" />
-          </svg>
         </div>
       </section>
 
@@ -560,7 +565,8 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                 stroke-linejoin="round">
                 <circle cx="12" cy="11" r="1.7" />
-                <path d="M8.5 14.5a5 5 0 010-7M15.5 7.5a5 5 0 010 7M5.5 17a8.8 8.8 0 010-12M18.5 5a8.8 8.8 0 010 12M10 21l2-8 2 8" />
+                <path
+                  d="M8.5 14.5a5 5 0 010-7M15.5 7.5a5 5 0 010 7M5.5 17a8.8 8.8 0 010-12M18.5 5a8.8 8.8 0 010 12M10 21l2-8 2 8" />
               </svg>
             </span>
             <span class="mobile-cap-card__body">
@@ -574,7 +580,8 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                 stroke-linejoin="round">
                 <circle cx="12" cy="12" r="3.2" />
-                <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 110 4h-.09c-.74 0-1.25.4-1.51 1z" />
+                <path
+                  d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 110 4h-.09c-.74 0-1.25.4-1.51 1z" />
               </svg>
             </span>
             <span class="mobile-cap-card__body">
@@ -589,7 +596,8 @@
             <div class="mobile-stat-item">
               <span class="mobile-stat-item__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M16 11a3 3 0 100-6 3 3 0 000 6zM8 11a3 3 0 100-6 3 3 0 000 6zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45v2h7v-2c0-2.66-5.33-4-8-4z" />
+                  <path
+                    d="M16 11a3 3 0 100-6 3 3 0 000 6zM8 11a3 3 0 100-6 3 3 0 000 6zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45v2h7v-2c0-2.66-5.33-4-8-4z" />
                 </svg>
               </span>
               <span class="mobile-stat-item__value">100+</span>
@@ -599,7 +607,8 @@
             <div class="mobile-stat-item">
               <span class="mobile-stat-item__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M14.5 3.5c-2.6.2-5.1 1.6-6.9 3.7L5.1 7.1a1 1 0 00-.9.5l-1.9 3.3a.8.8 0 00.7 1.2l3.3-.2 2.4 2.4-.2 3.3a.8.8 0 001.2.7l3.3-1.9a1 1 0 00.5-.9l-.1-2.5c2.1-1.8 3.5-4.3 3.7-6.9a.8.8 0 00-.9-.9h-.2l-1.5-.7zm-1.1 5.6a1.5 1.5 0 112.1 2.1 1.5 1.5 0 01-2.1-2.1zM4.6 15.8c-1.1 1.1-1.6 3.7-1.6 4.7 1 0 3.6-.5 4.7-1.6.9-.9.9-2.2 0-3.1-.9-.9-2.2-.9-3.1 0z" />
+                  <path
+                    d="M14.5 3.5c-2.6.2-5.1 1.6-6.9 3.7L5.1 7.1a1 1 0 00-.9.5l-1.9 3.3a.8.8 0 00.7 1.2l3.3-.2 2.4 2.4-.2 3.3a.8.8 0 001.2.7l3.3-1.9a1 1 0 00.5-.9l-.1-2.5c2.1-1.8 3.5-4.3 3.7-6.9a.8.8 0 00-.9-.9h-.2l-1.5-.7zm-1.1 5.6a1.5 1.5 0 112.1 2.1 1.5 1.5 0 01-2.1-2.1zM4.6 15.8c-1.1 1.1-1.6 3.7-1.6 4.7 1 0 3.6-.5 4.7-1.6.9-.9.9-2.2 0-3.1-.9-.9-2.2-.9-3.1 0z" />
                 </svg>
               </span>
               <span class="mobile-stat-item__value">250+</span>
@@ -1425,16 +1434,19 @@
             <div class="guides-layout">
               <div class="guides-intro">
                 <span class="guides-intro__badge" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
                     <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v17H4.5A2.5 2.5 0 0 0 2 22V5.5z" />
                     <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v17h6.5a2.5 2.5 0 0 1 2.5 2V5.5z" />
                   </svg>
                 </span>
                 <h2 id="guides-heading" class="guides-intro__title">Technical<br>Guides</h2>
-                <p class="guides-intro__desc">Explore our technical resources to help you build, innovate and stay ahead.</p>
+                <p class="guides-intro__desc">Explore our technical resources to help you build, innovate and stay
+                  ahead.</p>
                 <a href="blog/index.html" class="guides-intro__cta">
                   <span>View All Guides</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
                     <path d="M5 12h14M13 5l7 7-7 7" />
                   </svg>
                 </a>
@@ -1443,31 +1455,42 @@
               <div class="guides-stage">
                 <div class="guides-topbar">
                   <div class="guides-dots" role="tablist" aria-label="Technical guide slides">
-                    <button type="button" class="guides-dot is-active" data-guide-dot="0" role="tab" aria-selected="true" aria-label="Show guides 1 to 3"></button>
-                    <button type="button" class="guides-dot" data-guide-dot="1" role="tab" aria-selected="false" aria-label="Show automation and cloud guides"></button>
-                    <button type="button" class="guides-dot" data-guide-dot="2" role="tab" aria-selected="false" aria-label="Focus PCB hardware guide"></button>
-                    <button type="button" class="guides-dot" data-guide-dot="3" role="tab" aria-selected="false" aria-label="Focus telemetry dashboard guide"></button>
+                    <button type="button" class="guides-dot is-active" data-guide-dot="0" role="tab"
+                      aria-selected="true" aria-label="Show guides 1 to 3"></button>
+                    <button type="button" class="guides-dot" data-guide-dot="1" role="tab" aria-selected="false"
+                      aria-label="Show automation and cloud guides"></button>
+                    <button type="button" class="guides-dot" data-guide-dot="2" role="tab" aria-selected="false"
+                      aria-label="Focus PCB hardware guide"></button>
+                    <button type="button" class="guides-dot" data-guide-dot="3" role="tab" aria-selected="false"
+                      aria-label="Focus telemetry dashboard guide"></button>
                   </div>
                 </div>
 
                 <div class="guides-viewport">
                   <div class="guides-track" data-guides-track>
-                    <a href="blog/industrial-protocol-selection-modbus-can-mqtt/index.html" class="guide-card guide-card--cobalt">
+                    <a href="blog/industrial-protocol-selection-modbus-can-mqtt/index.html"
+                      class="guide-card guide-card--cobalt">
                       <div class="guide-card__media-wrap">
                         <div class="guide-card__media">
-                          <img src="assets/images/iiot-smart-factory-floor.jpg" alt="Smart factory column with Industrial IoT edge gateway monitoring production" width="1200" height="896" loading="lazy" decoding="async">
+                          <img src="assets/images/iiot-smart-factory-floor.jpg"
+                            alt="Smart factory column with Industrial IoT edge gateway monitoring production"
+                            width="1200" height="896" loading="lazy" decoding="async">
                         </div>
                         <span class="guide-card__arrow" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                            stroke-linecap="round" stroke-linejoin="round">
                             <path d="M5 12h14M13 5l7 7-7 7" />
                           </svg>
                         </span>
                       </div>
                       <div class="guide-card__body">
-                        <span class="guide-card__cat"><span class="guide-card__dot" aria-hidden="true"></span><span>Embedded + IIoT</span></span>
-                        <h3 class="guide-card__title">Selecting Modbus RTU, CANopen, or MQTT for Industrial Edge Nodes</h3>
+                        <span class="guide-card__cat"><span class="guide-card__dot"
+                            aria-hidden="true"></span><span>Embedded + IIoT</span></span>
+                        <h3 class="guide-card__title">Selecting Modbus RTU, CANopen, or MQTT for Industrial Edge Nodes
+                        </h3>
                         <div class="guide-card__meta">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            aria-hidden="true">
                             <circle cx="12" cy="12" r="9" />
                             <path d="M12 7v5l3 2" />
                           </svg>
@@ -1479,19 +1502,25 @@
                     <a href="blog/plc-scada-modernization-uptime/index.html" class="guide-card guide-card--violet">
                       <div class="guide-card__media-wrap">
                         <div class="guide-card__media">
-                          <img src="assets/images/industrial-hmi-plc-cabinet.jpg" alt="Industrial stainless steel control panel with PLC rack and touchscreen HMI" width="1200" height="896" loading="lazy" decoding="async">
+                          <img src="assets/images/industrial-hmi-plc-cabinet.jpg"
+                            alt="Industrial stainless steel control panel with PLC rack and touchscreen HMI"
+                            width="1200" height="896" loading="lazy" decoding="async">
                         </div>
                         <span class="guide-card__arrow" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                            stroke-linecap="round" stroke-linejoin="round">
                             <path d="M5 12h14M13 5l7 7-7 7" />
                           </svg>
                         </span>
                       </div>
                       <div class="guide-card__body">
-                        <span class="guide-card__cat"><span class="guide-card__dot" aria-hidden="true"></span><span>Automation</span></span>
-                        <h3 class="guide-card__title">Modernizing Legacy PLC &amp; SCADA Cells Without Production Downtime</h3>
+                        <span class="guide-card__cat"><span class="guide-card__dot"
+                            aria-hidden="true"></span><span>Automation</span></span>
+                        <h3 class="guide-card__title">Modernizing Legacy PLC &amp; SCADA Cells Without Production
+                          Downtime</h3>
                         <div class="guide-card__meta">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            aria-hidden="true">
                             <circle cx="12" cy="12" r="9" />
                             <path d="M12 7v5l3 2" />
                           </svg>
@@ -1503,19 +1532,25 @@
                     <a href="blog/emi-emc-pcb-design-guidelines/index.html" class="guide-card guide-card--emerald">
                       <div class="guide-card__media-wrap">
                         <div class="guide-card__media">
-                          <img src="assets/images/custom-microcontroller-pcb.jpg" alt="Custom deep blue microcontroller circuit board with screw terminals" width="1200" height="896" loading="lazy" decoding="async">
+                          <img src="assets/images/custom-microcontroller-pcb.jpg"
+                            alt="Custom deep blue microcontroller circuit board with screw terminals" width="1200"
+                            height="896" loading="lazy" decoding="async">
                         </div>
                         <span class="guide-card__arrow" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                            stroke-linecap="round" stroke-linejoin="round">
                             <path d="M5 12h14M13 5l7 7-7 7" />
                           </svg>
                         </span>
                       </div>
                       <div class="guide-card__body">
-                        <span class="guide-card__cat"><span class="guide-card__dot" aria-hidden="true"></span><span>PCB Hardware</span></span>
-                        <h3 class="guide-card__title">EMI &amp; Surge-Resilient PCB Design for Industrial Control Cabinets</h3>
+                        <span class="guide-card__cat"><span class="guide-card__dot" aria-hidden="true"></span><span>PCB
+                            Hardware</span></span>
+                        <h3 class="guide-card__title">EMI &amp; Surge-Resilient PCB Design for Industrial Control
+                          Cabinets</h3>
                         <div class="guide-card__meta">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            aria-hidden="true">
                             <circle cx="12" cy="12" r="9" />
                             <path d="M12 7v5l3 2" />
                           </svg>
@@ -1527,19 +1562,25 @@
                     <a href="blog/index.html" class="guide-card guide-card--orange">
                       <div class="guide-card__media-wrap">
                         <div class="guide-card__media">
-                          <img src="assets/images/scada-telemetry-dashboard.jpg" alt="Industrial SCADA telemetry portal and plant analytics visualization dashboard" width="1200" height="896" loading="lazy" decoding="async">
+                          <img src="assets/images/scada-telemetry-dashboard.jpg"
+                            alt="Industrial SCADA telemetry portal and plant analytics visualization dashboard"
+                            width="1200" height="896" loading="lazy" decoding="async">
                         </div>
                         <span class="guide-card__arrow" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                            stroke-linecap="round" stroke-linejoin="round">
                             <path d="M5 12h14M13 5l7 7-7 7" />
                           </svg>
                         </span>
                       </div>
                       <div class="guide-card__body">
-                        <span class="guide-card__cat"><span class="guide-card__dot" aria-hidden="true"></span><span>Software &amp; Cloud</span></span>
-                        <h3 class="guide-card__title">Building Real-Time SCADA Portals &amp; Plant Telemetry Dashboards</h3>
+                        <span class="guide-card__cat"><span class="guide-card__dot"
+                            aria-hidden="true"></span><span>Software &amp; Cloud</span></span>
+                        <h3 class="guide-card__title">Building Real-Time SCADA Portals &amp; Plant Telemetry Dashboards
+                        </h3>
                         <div class="guide-card__meta">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            aria-hidden="true">
                             <circle cx="12" cy="12" r="9" />
                             <path d="M12 7v5l3 2" />
                           </svg>
@@ -1629,6 +1670,242 @@
               </div>
             </li>
           </ul>
+        </div>
+      </section>
+
+      <!-- Client Testimonials -->
+      <section id="testimonials" class="section testimonials-section" aria-labelledby="testimonials-heading"
+        data-testimonials-slider>
+        <div class="container">
+          <div class="testimonials-head">
+            <div class="stack-xs">
+              <div class="eyebrow">
+                <span class="eyebrow__rule" aria-hidden="true"></span>
+                <span class="text-label-sm">Client Testimonials</span>
+              </div>
+              <h2 id="testimonials-heading" class="text-headline-lg">What Our Clients Say</h2>
+              <p class="text-body-md text-muted measure">
+                Trusted feedback from partners working with our embedded, automation, IoT, and digital engineering
+                teams.
+              </p>
+            </div>
+            <div class="testimonials-controls" aria-label="Testimonial slider controls">
+              <button type="button" class="testimonials-nav-btn" data-testimonials-prev
+                aria-label="Previous testimonials">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
+              </button>
+              <button type="button" class="testimonials-nav-btn" data-testimonials-next aria-label="Next testimonials">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 18l6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="testimonials-viewport">
+            <div class="testimonials-track" data-testimonials-track>
+              <article class="testimonial-card">
+                <div class="testimonial-card__top">
+                  <span class="testimonial-card__stars" aria-label="5 out of 5 stars">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" />
+                    </svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" />
+                    </svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" />
+                    </svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" />
+                    </svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" />
+                    </svg>
+                  </span>
+                  <span class="testimonial-card__mark" aria-hidden="true">&ldquo;</span>
+                </div>
+                <p class="testimonial-card__quote">
+                  Shoonyansh delivered our industrial automation and panel upgrade on schedule with zero unplanned
+                  downtime. Their technical clarity and field commissioning support stood out from day one.
+                </p>
+                <div class="testimonial-card__author">
+                  <span class="testimonial-card__avatar" aria-hidden="true">RK</span>
+                  <div>
+                    <div class="testimonial-card__name">Rakesh</div>
+                    <div class="testimonial-card__role">Industrial Automation Client</div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="testimonial-card">
+                <div class="testimonial-card__top">
+                  <span class="testimonial-card__stars" aria-label="5 out of 5 stars">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" />
+                    </svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" />
+                    </svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" />
+                    </svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" />
+                    </svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" />
+                    </svg>
+                  </span>
+                  <span class="testimonial-card__mark" aria-hidden="true">&ldquo;</span>
+                </div>
+                <p class="testimonial-card__quote">
+                  The web and mobile platform built by the team transformed how we monitor operations in real time.
+                  Clean design, responsive communication, and dependable delivery across every milestone.
+                </p>
+                <div class="testimonial-card__author">
+                  <span class="testimonial-card__avatar" aria-hidden="true">SH</span>
+                  <div>
+                    <div class="testimonial-card__name">Shruti</div>
+                    <div class="testimonial-card__role">Web &amp; Mobile Platform Client</div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="testimonial-card">
+                <div class="testimonial-card__top">
+                  <span class="testimonial-card__stars" aria-label="5 out of 5 stars">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" />
+                    </svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" />
+                    </svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" />
+                    </svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" />
+                    </svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" />
+                    </svg>
+                  </span>
+                  <span class="testimonial-card__mark" aria-hidden="true">&ldquo;</span>
+                </div>
+                <p class="testimonial-card__quote">
+                  Their embedded firmware and PCB design expertise helped us move from prototype to production-ready
+                  hardware much faster than expected. Every board passed validation cleanly.
+                </p>
+                <div class="testimonial-card__author">
+                  <span class="testimonial-card__avatar" aria-hidden="true">RU</span>
+                  <div>
+                    <div class="testimonial-card__name">Rushi</div>
+                    <div class="testimonial-card__role">Embedded &amp; Electronics Client</div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="testimonial-card">
+                <div class="testimonial-card__top">
+                  <span class="testimonial-card__stars" aria-label="5 out of 5 stars">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" />
+                    </svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" />
+                    </svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" />
+                    </svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" />
+                    </svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" />
+                    </svg>
+                  </span>
+                  <span class="testimonial-card__mark" aria-hidden="true">&ldquo;</span>
+                </div>
+                <p class="testimonial-card__quote">
+                  Connecting our remote equipment with their IIoT gateway and telemetry pipeline gave our maintenance
+                  team instant visibility and proactive alerts across sites.
+                </p>
+                <div class="testimonial-card__author">
+                  <span class="testimonial-card__avatar" aria-hidden="true">DK</span>
+                  <div>
+                    <div class="testimonial-card__name">Deepak</div>
+                    <div class="testimonial-card__role">IoT Telemetry Client</div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="testimonial-card">
+                <div class="testimonial-card__top">
+                  <span class="testimonial-card__stars" aria-label="5 out of 5 stars">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" />
+                    </svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" />
+                    </svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" />
+                    </svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" />
+                    </svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" />
+                    </svg>
+                  </span>
+                  <span class="testimonial-card__mark" aria-hidden="true">&ldquo;</span>
+                </div>
+                <p class="testimonial-card__quote">
+                  Thoughtful technology consulting paired with strong execution. They helped modernize our workflows
+                  smoothly and remained proactive throughout rollout and handover.
+                </p>
+                <div class="testimonial-card__author">
+                  <span class="testimonial-card__avatar" aria-hidden="true">PM</span>
+                  <div>
+                    <div class="testimonial-card__name">Pournima</div>
+                    <div class="testimonial-card__role">Digital Transformation Client</div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="testimonials-dots" data-testimonials-dots role="tablist" aria-label="Testimonial slides"></div>
         </div>
       </section>
     </main>
