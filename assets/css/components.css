@@ -2391,16 +2391,16 @@ textarea.form-control {
   .hero-impact__inner {
     grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
     gap: 28px;
-    padding-block: 40px 44px;
-    min-height: 560px;
+    padding-block: 52px 56px;
+    min-height: 610px;
   }
 }
 
 @media (min-width: 1200px) {
   .hero-impact__inner {
     grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.14fr);
-    padding-block: 48px 52px;
-    min-height: clamp(580px, 76vh, 660px);
+    padding-block: 60px 64px;
+    min-height: clamp(640px, 80vh, 720px);
   }
 }
 
@@ -2765,8 +2765,8 @@ textarea.form-control {
 
   .hero-impact__globe-wrap {
     margin-inline: auto;
-    max-width: 580px;
-    height: 440px;
+    max-width: 610px;
+    height: 465px;
   }
 
   .hero-float-cards {
@@ -2823,8 +2823,8 @@ textarea.form-control {
 
 @media (min-width: 1200px) {
   .hero-impact__globe-wrap {
-    max-width: 650px;
-    height: 500px;
+    max-width: 685px;
+    height: 530px;
   }
 
   .hero-float-card {
