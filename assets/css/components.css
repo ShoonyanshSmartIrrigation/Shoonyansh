@@ -8149,11 +8149,39 @@ a.channel-row__value:hover {
   background: #fc4f07;
 }
 
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   .testimonials-viewport {
     margin-top: 24px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    -webkit-mask-image: none;
+    mask-image: none;
+    scrollbar-width: none;
   }
 
+  .testimonials-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .testimonials-track {
+    animation: none;
+    transform: none;
+    padding-right: 0;
+    gap: 14px;
+  }
+
+  .testimonial-card {
+    flex: 0 0 min(86vw, 340px);
+    scroll-snap-align: start;
+  }
+
+  .testimonial-card[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
   .testimonial-card {
     padding: 22px 20px;
   }
